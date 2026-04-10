@@ -1,0 +1,36 @@
+import Sidebar, { type AppShellUser } from "./Sidebar";
+import TopBar, { type TopBarActiveTimer } from "./TopBar";
+import { AddTaskModalProvider } from "../tasks/AddTaskModalProvider";
+
+type AppShellProps = Readonly<{
+  children: React.ReactNode;
+  user: AppShellUser;
+  activeTimer: TopBarActiveTimer | null;
+}>;
+
+export type { AppShellUser } from "./Sidebar";
+
+export default function AppShell({
+  children,
+  user,
+  activeTimer,
+}: AppShellProps) {
+  return (
+    <AddTaskModalProvider>
+      <div className="h-screen overflow-hidden bg-background text-text-primary">
+        <Sidebar user={user} />
+
+        <div className="flex h-screen min-w-0 flex-col lg:pl-80">
+          <TopBar user={user} activeTimer={activeTimer} />
+          <main className="min-h-0 flex-1 pt-20">
+            <div className="h-full overflow-y-auto">
+              <div className="mx-auto min-h-full w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+                {children}
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </AddTaskModalProvider>
+  );
+}

@@ -14,3 +14,13 @@ export type Task = typeof tasks.$inferSelect
 export type WeeklyGoal = typeof weeklyGoals.$inferSelect
 export type TimeLog = typeof timeLogs.$inferSelect
 export type OpenClawOutput = typeof openClawOutputs.$inferSelect
+
+export type {
+  CompositeTypes,
+  Database,
+  Enums,
+  Json,
+  Tables,
+  TablesInsert,
+  TablesUpdate,
+} from './supabase/types'
