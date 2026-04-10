@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --token-background: #0a0a0a;
+  --token-bg: var(--token-background);
+  --token-surface: #111111;
+  --token-surface-elevated: #1a1a1a;
+  --token-border: #1e1e1e;
+  --token-accent: #22c55e;
+  --token-accent-dark: #16a34a;
+  --token-danger: #ef4444;
+  --token-warning: #f59e0b;
+  --token-text-primary: #f5f5f5;
+  --token-text-secondary: #888888;
+  --token-text-muted: #444444;
+  --token-radius-card: 10px;
+  --token-radius-control: 6px;
+  --token-radius-pill: 999px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--token-bg);
+  --color-background: var(--token-background);
+  --color-surface: var(--token-surface);
+  --color-surface-elevated: var(--token-surface-elevated);
+  --color-border: var(--token-border);
+  --color-accent: var(--token-accent);
+  --color-accent-dark: var(--token-accent-dark);
+  --color-danger: var(--token-danger);
+  --color-warning: var(--token-warning);
+  --color-text-primary: var(--token-text-primary);
+  --color-text-secondary: var(--token-text-secondary);
+  --color-text-muted: var(--token-text-muted);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-dm-mono);
+  --radius-card: var(--token-radius-card);
+  --radius-control: var(--token-radius-control);
+  --radius-pill: var(--token-radius-pill);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  min-height: 100%;
+  background: var(--token-background);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background: var(--token-background);
+  color: var(--token-text-primary);
+  font-family: var(--font-sans), sans-serif;
 }
