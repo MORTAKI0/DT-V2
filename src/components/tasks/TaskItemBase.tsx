@@ -1,5 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { X } from "lucide-react";
+
 import {
   deleteTask,
   scheduleTask,
@@ -199,6 +202,231 @@ function ManageTaskDetails({
   );
 }
 
+function ManageTaskModal({
+  availableProjects,
+  isOpen,
+  onClose,
+  task,
+  todayDateKey,
+}: Readonly<{
+  availableProjects?: TaskProjectOption[];
+  isOpen: boolean;
+  onClose: () => void;
+  task: TaskListItem;
+  todayDateKey: string;
+}>) {
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
+  if (!isOpen) {
+    return null;
+  }
+
+  const scheduledLabel = task.scheduled_date
+    ? getScheduledDateLabel(task.scheduled_date, todayDateKey)
+    : "Unscheduled";
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-end bg-background/78 px-4 py-4 backdrop-blur-sm sm:items-center sm:justify-center"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
+    >
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Manage task: ${task.title}`}
+        className="w-full max-w-4xl overflow-hidden rounded-card border border-border bg-surface shadow-[0_32px_90px_rgba(0,0,0,0.5)]"
+      >
+        <header className="border-b border-border px-5 py-4 sm:px-6 sm:py-5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-text-muted">
+                Week Task Control
+              </p>
+              <h2 className="mt-2 text-xl font-semibold tracking-tight text-text-primary sm:text-2xl">
+                {task.title}
+              </h2>
+            </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-pill border border-border bg-surface-elevated text-text-secondary transition-colors hover:text-text-primary"
+              aria-label="Close manage task"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span
+              className={`rounded-pill border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.18em] ${getTaskStatusTone(task.status)}`}
+            >
+              {getTaskStatusLabel(task.status)}
+            </span>
+            <TaskMeta>{scheduledLabel}</TaskMeta>
+            <TaskMeta>{formatDurationLabel(task.estimate_mins, "Est.")}</TaskMeta>
+            <TaskMeta>{formatDurationLabel(task.actual_mins, "Actual")}</TaskMeta>
+            {task.project?.name ? <TaskMeta>Project {task.project.name}</TaskMeta> : null}
+          </div>
+        </header>
+
+        <div className="grid max-h-[75vh] gap-4 overflow-y-auto px-5 py-5 sm:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] sm:px-6 sm:py-6">
+          <div className="space-y-4">
+            <section className="rounded-card border border-border bg-background/45 px-4 py-4">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-text-muted">
+                Status actions
+              </p>
+              <div className="mt-3">
+                <StatusActions task={task} />
+              </div>
+            </section>
+
+            <section className="rounded-card border border-border bg-background/45 px-4 py-4">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-text-muted">
+                Edit details
+              </p>
+              <form action={submitTaskUpdate} className="mt-3 space-y-3">
+                <input type="hidden" name="taskId" value={task.id} />
+                <label className="block">
+                  <span className="text-xs font-medium uppercase tracking-[0.16em] text-text-muted">
+                    Title
+                  </span>
+                  <input
+                    name="title"
+                    type="text"
+                    defaultValue={task.title}
+                    className="mt-2 w-full rounded-control border border-border bg-background px-3 py-2 text-sm text-text-primary outline-none transition-colors focus:border-accent"
+                  />
+                </label>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="text-xs font-medium uppercase tracking-[0.16em] text-text-muted">
+                      Estimate
+                    </span>
+                    <input
+                      name="estimate"
+                      type="text"
+                      defaultValue={formatMinutesCompact(task.estimate_mins) ?? ""}
+                      placeholder="1h 30m"
+                      className="mt-2 w-full rounded-control border border-border bg-background px-3 py-2 text-sm text-text-primary outline-none transition-colors focus:border-accent"
+                    />
+                  </label>
+
+                  <label className="block">
+                    <span className="text-xs font-medium uppercase tracking-[0.16em] text-text-muted">
+                      Project
+                    </span>
+                    <select
+                      name="projectId"
+                      defaultValue={task.project_id ?? ""}
+                      className="mt-2 w-full rounded-control border border-border bg-background px-3 py-2 text-sm text-text-primary outline-none transition-colors focus:border-accent"
+                    >
+                      <option value="">No project</option>
+                      {availableProjects?.map((project) => (
+                        <option key={project.id} value={project.id}>
+                          {project.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+
+                <TaskStatusButton pendingLabel="Updating task...">Update details</TaskStatusButton>
+              </form>
+            </section>
+          </div>
+
+          <div className="space-y-4">
+            <section className="rounded-card border border-border bg-background/45 px-4 py-4">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-text-muted">
+                Scheduling
+              </p>
+              <form action={scheduleTask} className="mt-3 space-y-3">
+                <input type="hidden" name="taskId" value={task.id} />
+                <label className="block">
+                  <span className="text-xs font-medium uppercase tracking-[0.16em] text-text-muted">
+                    Reschedule to day
+                  </span>
+                  <input
+                    name="scheduledDate"
+                    type="date"
+                    defaultValue={task.scheduled_date ?? ""}
+                    className="mt-2 w-full rounded-control border border-border bg-background px-3 py-2 text-sm text-text-primary outline-none transition-colors focus:border-accent"
+                  />
+                </label>
+                <TaskStatusButton pendingLabel="Scheduling...">Save schedule</TaskStatusButton>
+              </form>
+
+              <div className="mt-3">
+                <form action={scheduleTask}>
+                  <input type="hidden" name="taskId" value={task.id} />
+                  <input type="hidden" name="scheduledDate" value="" />
+                  <TaskStatusButton pendingLabel="Unscheduling...">Unschedule</TaskStatusButton>
+                </form>
+              </div>
+            </section>
+
+            <section className="rounded-card border border-danger/20 bg-danger/10 px-4 py-4">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-danger/80">
+                Destructive
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <form action={deleteTask}>
+                  <input type="hidden" name="taskId" value={task.id} />
+                  <TaskStatusButton pendingLabel="Deleting..." tone="warning">
+                    Delete task
+                  </TaskStatusButton>
+                </form>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="inline-flex items-center justify-center rounded-pill border border-border px-4 py-2.5 text-sm text-text-secondary transition-colors hover:bg-surface-elevated hover:text-text-primary"
+                >
+                  Close
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 export default function TaskItemBase({
   availableProjects,
   className,
@@ -208,6 +436,7 @@ export default function TaskItemBase({
   todayDateKey,
   variant,
 }: TaskItemBaseProps) {
+  const [isManageTaskModalOpen, setIsManageTaskModalOpen] = useState(false);
   const isCompact = variant === "compact";
   const scheduleLabel = task.scheduled_date
     ? getScheduledDateLabel(task.scheduled_date, todayDateKey)
@@ -279,11 +508,30 @@ export default function TaskItemBase({
 
         <div className={isCompact ? "flex flex-col gap-3" : "flex flex-col gap-3 lg:items-end"}>
           {renderInlineActions ? <StatusActions task={task} /> : null}
-          <ManageTaskDetails
-            availableProjects={availableProjects}
-            includeStatusActions={!renderInlineActions}
-            task={task}
-          />
+          {isCompact ? (
+            <>
+              <button
+                type="button"
+                onClick={() => setIsManageTaskModalOpen(true)}
+                className="inline-flex items-center justify-center rounded-pill border border-border px-4 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-surface-elevated hover:text-text-primary"
+              >
+                Manage task
+              </button>
+              <ManageTaskModal
+                availableProjects={availableProjects}
+                isOpen={isManageTaskModalOpen}
+                onClose={() => setIsManageTaskModalOpen(false)}
+                task={task}
+                todayDateKey={todayDateKey}
+              />
+            </>
+          ) : (
+            <ManageTaskDetails
+              availableProjects={availableProjects}
+              includeStatusActions={!renderInlineActions}
+              task={task}
+            />
+          )}
         </div>
       </div>
     </article>

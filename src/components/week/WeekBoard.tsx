@@ -392,6 +392,7 @@ export default function WeekBoard({ weekData }: WeekBoardProps) {
         ) : null}
 
         <DndContext
+          id="week-board-dnd-context"
           sensors={sensors}
           collisionDetection={(args) => {
             const pointerIntersections = pointerWithin(args);
