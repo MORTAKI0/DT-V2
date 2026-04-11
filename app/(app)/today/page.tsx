@@ -1,13 +1,20 @@
 import Link from "next/link";
 
+import AddTaskForm from "@/src/components/tasks/AddTaskForm";
 import OpenAddTaskButton from "@/src/components/tasks/OpenAddTaskButton";
 import TaskRow from "@/src/components/tasks/TaskRow";
 import TodayHeader from "@/src/components/tasks/TodayHeader";
 import { getTodayViewData } from "@/src/lib/tasks";
 
 export default async function TodayPage() {
-  const { overdueTasks, summary, todayDateKey, todayLabel, todayTasks } =
-    await getTodayViewData();
+  const {
+    availableProjects,
+    overdueTasks,
+    summary,
+    todayDateKey,
+    todayLabel,
+    todayTasks,
+  } = await getTodayViewData();
 
   const hasTodayTasks = todayTasks.length > 0;
   const hasOverdueTasks = overdueTasks.length > 0;
@@ -51,10 +58,10 @@ export default async function TodayPage() {
           <div className="mt-5 flex flex-col gap-3">
             {overdueTasks.map((task) => (
               <TaskRow
+                availableProjects={availableProjects}
                 key={task.id}
                 task={task}
                 todayDateKey={todayDateKey}
-                variant="overdue"
               />
             ))}
           </div>
@@ -98,10 +105,10 @@ export default async function TodayPage() {
           <div className="mt-5 flex flex-col gap-3">
             {todayTasks.map((task) => (
               <TaskRow
+                availableProjects={availableProjects}
                 key={task.id}
                 task={task}
                 todayDateKey={todayDateKey}
-                variant="today"
               />
             ))}
           </div>
@@ -136,6 +143,28 @@ export default async function TodayPage() {
             </div>
           </div>
         )}
+
+        <div className="mt-5 border-t border-border pt-5">
+          <p className="text-sm font-mono uppercase tracking-[0.24em] text-text-muted">
+            Quick Add
+          </p>
+          <h3 className="mt-3 text-xl font-semibold tracking-tight text-text-primary">
+            Capture the next task without leaving Today.
+          </h3>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-text-secondary">
+            New tasks can land directly in today&apos;s working list, or be routed into
+            backlog and projects with the same shared create flow.
+          </p>
+          <div className="mt-5 rounded-card border border-border bg-background/50">
+            <AddTaskForm
+              availableProjects={availableProjects}
+              defaultScheduledDate={todayDateKey}
+              submitLabel="Add task for today"
+              titlePlaceholder="Close navigation polish"
+              variant="inline"
+            />
+          </div>
+        </div>
       </section>
     </div>
   );

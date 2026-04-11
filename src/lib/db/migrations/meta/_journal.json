@@ -15,6 +15,13 @@
       "when": 1775817105187,
       "tag": "0001_fast_orphan",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1775832000000,
+      "tag": "0002_weekly_goal_unique",
+      "breakpoints": true
     }
   ]
 }

@@ -4,11 +4,13 @@ import { useFormStatus } from "react-dom";
 
 type TaskStatusButtonProps = Readonly<{
   children: React.ReactNode;
+  pendingLabel?: string;
   tone?: "accent" | "subtle" | "warning";
 }>;
 
 export default function TaskStatusButton({
   children,
+  pendingLabel = "Saving...",
   tone = "subtle",
 }: TaskStatusButtonProps) {
   const { pending } = useFormStatus();
@@ -26,7 +28,7 @@ export default function TaskStatusButton({
       disabled={pending}
       className={`inline-flex items-center justify-center rounded-pill border px-3 py-2 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
     >
-      {pending ? "Saving..." : children}
+      {pending ? pendingLabel : children}
     </button>
   );
 }

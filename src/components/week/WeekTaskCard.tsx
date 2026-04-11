@@ -1,119 +1,50 @@
-import { updateTaskStatus } from "@/src/actions/tasks";
-import type { TaskListItem } from "@/src/lib/tasks";
+"use client";
 
-import TaskStatusButton from "../tasks/TaskStatusButton";
+import type { TaskListItem } from "@/src/lib/tasks";
+import { GripVertical } from "lucide-react";
+import type { DraggableAttributes } from "@dnd-kit/core";
+import type { SyntheticListenerMap } from "@dnd-kit/core/dist/hooks/utilities";
+
+import TaskItemBase from "../tasks/TaskItemBase";
 
 type WeekTaskCardProps = Readonly<{
+  dragAttributes?: DraggableAttributes;
+  dragListeners?: SyntheticListenerMap;
+  isDragging?: boolean;
   task: TaskListItem;
+  todayDateKey: string;
 }>;
 
-function getStatusLabel(status: TaskListItem["status"]) {
-  switch (status) {
-    case "in_progress":
-      return "In Progress";
-    case "done":
-      return "Done";
-    default:
-      return "To Do";
-  }
-}
-
-function getStatusTone(status: TaskListItem["status"]) {
-  switch (status) {
-    case "in_progress":
-      return "border-accent/20 bg-accent/10 text-accent";
-    case "done":
-      return "border-border bg-surface-elevated text-text-secondary";
-    default:
-      return "border-border bg-background text-text-secondary";
-  }
-}
-
-function formatMinutes(minutes: number | null, label: string) {
-  if (!minutes || minutes <= 0) {
-    return null;
-  }
-
-  return `${label} ${minutes}m`;
-}
-
-export default function WeekTaskCard({ task }: WeekTaskCardProps) {
-  const meta = [
-    formatMinutes(task.estimate_mins, "Est."),
-    formatMinutes(task.actual_mins, "Actual"),
-  ].filter(Boolean);
+export default function WeekTaskCard({
+  dragAttributes: _dragAttributes,
+  dragListeners: _dragListeners,
+  isDragging = false,
+  task,
+  todayDateKey,
+}: WeekTaskCardProps) {
+  const dragHandle = (
+    <button
+      type="button"
+      aria-label={`Drag task ${task.title}`}
+      className="inline-flex h-8 w-8 items-center justify-center rounded-pill border border-border bg-background text-text-secondary transition-colors hover:text-text-primary"
+      draggable
+      onDragStart={(event) => {
+        event.dataTransfer.setData("text/plain", task.id);
+        event.dataTransfer.setData("application/x-doittimer-task-id", task.id);
+        event.dataTransfer.effectAllowed = "move";
+      }}
+    >
+      <GripVertical className="h-4 w-4" />
+    </button>
+  );
 
   return (
-    <article className="rounded-card border border-border bg-surface px-3 py-3 shadow-[0_16px_32px_rgba(0,0,0,0.2)]">
-      <div className="flex items-start justify-between gap-3">
-        <span
-          className={`rounded-pill border px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.18em] ${getStatusTone(task.status)}`}
-        >
-          {getStatusLabel(task.status)}
-        </span>
-        {task.status === "done" ? (
-          <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-text-muted">
-            Closed
-          </span>
-        ) : null}
-      </div>
-
-      <h3 className="mt-3 text-sm font-semibold leading-6 text-text-primary">
-        {task.title}
-      </h3>
-
-      {meta.length > 0 ? (
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          {meta.map((item) => (
-            <span
-              key={item}
-              className="rounded-pill border border-border bg-background px-2.5 py-1 text-[11px] text-text-secondary"
-            >
-              {item}
-            </span>
-          ))}
-        </div>
-      ) : null}
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        {task.status === "todo" ? (
-          <>
-            <form action={updateTaskStatus}>
-              <input type="hidden" name="taskId" value={task.id} />
-              <input type="hidden" name="status" value="in_progress" />
-              <TaskStatusButton tone="accent">Start</TaskStatusButton>
-            </form>
-            <form action={updateTaskStatus}>
-              <input type="hidden" name="taskId" value={task.id} />
-              <input type="hidden" name="status" value="done" />
-              <TaskStatusButton>Done</TaskStatusButton>
-            </form>
-          </>
-        ) : null}
-
-        {task.status === "in_progress" ? (
-          <>
-            <form action={updateTaskStatus}>
-              <input type="hidden" name="taskId" value={task.id} />
-              <input type="hidden" name="status" value="todo" />
-              <TaskStatusButton>Pause</TaskStatusButton>
-            </form>
-            <form action={updateTaskStatus}>
-              <input type="hidden" name="taskId" value={task.id} />
-              <input type="hidden" name="status" value="done" />
-              <TaskStatusButton tone="accent">Done</TaskStatusButton>
-            </form>
-          </>
-        ) : null}
-
-        {task.status === "done" ? (
-          <form action={updateTaskStatus}>
-            <input type="hidden" name="taskId" value={task.id} />
-            <input type="hidden" name="status" value="todo" />
-            <TaskStatusButton>Reopen</TaskStatusButton>
-          </form>
-        ) : null}
-      </div>
-    </article>
+    <TaskItemBase
+      dragHandle={dragHandle}
+      isDragging={isDragging}
+      task={task}
+      todayDateKey={todayDateKey}
+      variant="compact"
+    />
   );
 }

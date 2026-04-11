@@ -1,8 +1,10 @@
 import Sidebar, { type AppShellUser } from "./Sidebar";
 import TopBar, { type TopBarActiveTimer } from "./TopBar";
 import { AddTaskModalProvider } from "../tasks/AddTaskModalProvider";
+import type { TaskProjectOption } from "../../lib/tasks";
 
 type AppShellProps = Readonly<{
+  availableProjects: TaskProjectOption[];
   children: React.ReactNode;
   user: AppShellUser;
   activeTimer: TopBarActiveTimer | null;
@@ -11,12 +13,13 @@ type AppShellProps = Readonly<{
 export type { AppShellUser } from "./Sidebar";
 
 export default function AppShell({
+  availableProjects,
   children,
   user,
   activeTimer,
 }: AppShellProps) {
   return (
-    <AddTaskModalProvider>
+    <AddTaskModalProvider availableProjects={availableProjects}>
       <div className="h-screen overflow-hidden bg-background text-text-primary">
         <Sidebar user={user} />
 

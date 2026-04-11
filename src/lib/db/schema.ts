@@ -6,6 +6,7 @@ import {
   pgPolicy,
   pgTable,
   text,
+  uniqueIndex,
   uuid,
 } from 'drizzle-orm/pg-core'
 import { sql } from 'drizzle-orm'
@@ -70,6 +71,7 @@ export const weeklyGoals = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow(),
   },
   (table) => [
+    uniqueIndex('weekly_goals_user_week_unique').on(table.userId, table.weekStart),
     pgPolicy('weekly_goals_user_access', {
       as: 'permissive',
       for: 'all',

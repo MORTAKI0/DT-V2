@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 
+import type { TaskProjectOption } from "../../lib/tasks";
 import AddTaskModal from "./AddTaskModal";
 
 type AddTaskModalContextValue = {
@@ -29,16 +30,21 @@ function isTypingTarget(target: EventTarget | null) {
 }
 
 export function AddTaskModalProvider({
+  availableProjects,
   children,
 }: Readonly<{
+  availableProjects: TaskProjectOption[];
   children: React.ReactNode;
 }>) {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      const isOpenShortcut =
+        event.key.toLowerCase() === "n" || event.code.toLowerCase() === "keyn";
+
       if (
-        event.key.toLowerCase() !== "n" ||
+        !isOpenShortcut ||
         event.altKey ||
         event.ctrlKey ||
         event.metaKey ||
@@ -52,8 +58,13 @@ export function AddTaskModalProvider({
       setIsOpen(true);
     };
 
+    // Register on both document and window so the shortcut still works
+    // when focus/propagation differs across browsers.
+    document.addEventListener("keydown", handleKeyDown, { capture: true });
     window.addEventListener("keydown", handleKeyDown);
+
     return () => {
+      document.removeEventListener("keydown", handleKeyDown, { capture: true });
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
@@ -66,7 +77,11 @@ export function AddTaskModalProvider({
       }}
     >
       {children}
-      <AddTaskModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      <AddTaskModal
+        availableProjects={availableProjects}
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+      />
     </AddTaskModalContext.Provider>
   );
 }

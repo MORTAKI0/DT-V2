@@ -5,7 +5,6 @@ import { z } from "zod";
 
 import { getPostAuthRedirect } from "../lib/auth";
 import type { AuthField, AuthFormState } from "../lib/auth-form-state";
-import { initialAuthFormState } from "../lib/auth-form-state";
 import { createClient } from "../lib/supabase/server";
 
 const loginSchema = z.object({

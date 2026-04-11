@@ -6,6 +6,7 @@ import AppShell, {
 import type { TopBarActiveTimer } from "../../src/components/layout/TopBar";
 import { AUTH_ENTRY_ROUTE } from "../../src/lib/auth";
 import { createClient } from "../../src/lib/supabase/server";
+import { getProjectOptions } from "../../src/lib/tasks";
 
 function getDisplayName(user: {
   email?: string | null;
@@ -85,8 +86,14 @@ export default async function ProtectedLayout({
       }
     : null;
 
+  const availableProjects = await getProjectOptions();
+
   return (
-    <AppShell user={shellUser} activeTimer={activeTimer}>
+    <AppShell
+      availableProjects={availableProjects}
+      user={shellUser}
+      activeTimer={activeTimer}
+    >
       {children}
     </AppShell>
   );
