@@ -25,6 +25,8 @@ export default function WeekDraggableTaskCard({
   return (
     <div
       ref={setNodeRef}
+      {...attributes}
+      {...listeners}
       style={
         transform
           ? {
@@ -34,8 +36,6 @@ export default function WeekDraggableTaskCard({
       }
     >
       <WeekTaskCard
-        dragAttributes={attributes}
-        dragListeners={listeners}
         isDragging={isDragging}
         task={task}
         todayDateKey={todayDateKey}

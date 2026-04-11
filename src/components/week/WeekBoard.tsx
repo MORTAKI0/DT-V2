@@ -189,7 +189,7 @@ function WeekDayLane({
           onNativeDropTask(taskId, day.dateKey);
         }
       }}
-      className={`flex min-h-[34rem] flex-col rounded-card border transition-colors ${
+      className={`flex min-h-[40rem] flex-col rounded-card border transition-colors ${
         isOver
           ? "border-accent/50 bg-accent/[0.12] shadow-[0_24px_60px_rgba(34,197,94,0.16)]"
           : isToday
@@ -362,7 +362,7 @@ export default function WeekBoard({ weekData }: WeekBoardProps) {
   };
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1.7fr)_22rem]">
+    <div className="flex flex-col gap-6">
       <div className="rounded-card border border-border bg-surface shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
         <div className="flex flex-col gap-3 border-b border-border px-6 py-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -404,7 +404,7 @@ export default function WeekBoard({ weekData }: WeekBoardProps) {
           onDragCancel={() => setActiveTaskId(null)}
         >
           <div className="overflow-x-auto px-4 py-4 sm:px-6">
-            <div className="grid min-w-[56rem] grid-cols-[minmax(13rem,1.2fr)_repeat(7,minmax(6rem,1fr))] gap-3">
+            <div className="grid min-w-[108rem] grid-cols-[minmax(18rem,1.15fr)_repeat(7,minmax(12rem,1fr))] gap-3">
               <WeekUnscheduledPanel
                 tasks={boardState.unscheduledTasks}
                 todayDateKey={weekData.todayDateKey}
@@ -436,7 +436,7 @@ export default function WeekBoard({ weekData }: WeekBoardProps) {
         </DndContext>
       </div>
 
-      <aside className="flex flex-col gap-4">
+      <aside className="grid gap-4 xl:grid-cols-2">
         <WeeklyGoalCard
           weekLabel={weekData.weekRangeLabel}
           weekStartDateKey={weekData.weekStartDateKey}

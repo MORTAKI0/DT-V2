@@ -86,9 +86,11 @@ function StatusActions({ task }: Readonly<{ task: TaskListItem }>) {
 
 function ManageTaskDetails({
   availableProjects,
+  includeStatusActions = false,
   task,
 }: Readonly<{
   availableProjects?: TaskProjectOption[];
+  includeStatusActions?: boolean;
   task: TaskListItem;
 }>) {
   return (
@@ -98,6 +100,15 @@ function ManageTaskDetails({
       </summary>
 
       <div className="grid gap-4 border-t border-border px-4 py-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        {includeStatusActions ? (
+          <div className="space-y-3 lg:col-span-2">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-text-muted">
+              Status
+            </p>
+            <StatusActions task={task} />
+          </div>
+        ) : null}
+
         <form action={submitTaskUpdate} className="space-y-3">
           <input type="hidden" name="taskId" value={task.id} />
           <label className="block">
@@ -212,6 +223,8 @@ export default function TaskItemBase({
     task.project?.name ? `Project ${task.project.name}` : null,
   ].filter(Boolean);
 
+  const renderInlineActions = !isCompact;
+
   return (
     <article
       className={
@@ -230,15 +243,18 @@ export default function TaskItemBase({
         }
       >
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            {dragHandle}
-            <span
-              className={`rounded-pill border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.18em] ${getTaskStatusTone(task.status)}`}
-            >
-              {getTaskStatusLabel(task.status)}
-            </span>
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {dragHandle}
+              <span
+                className={`rounded-pill border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.18em] ${getTaskStatusTone(task.status)}`}
+              >
+                {getTaskStatusLabel(task.status)}
+              </span>
+            </div>
+
             {overdueLabel ? (
-              <span className="rounded-pill border border-warning/20 bg-warning/10 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.18em] text-warning">
+              <span className="shrink-0 rounded-pill border border-warning/20 bg-warning/10 px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.16em] text-warning">
                 Overdue
               </span>
             ) : null}
@@ -247,8 +263,8 @@ export default function TaskItemBase({
           <h3
             className={
               isCompact
-                ? "mt-3 text-sm font-semibold leading-6 text-text-primary"
-                : "mt-3 text-lg font-semibold tracking-tight text-text-primary"
+                ? "mt-3 text-sm font-semibold leading-6 text-text-primary [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden break-words"
+                : "mt-3 text-lg font-semibold tracking-tight text-text-primary break-words"
             }
           >
             {task.title}
@@ -258,13 +274,16 @@ export default function TaskItemBase({
             {meta.map((item) => (
               <TaskMeta key={item}>{item}</TaskMeta>
             ))}
-            {overdueLabel ? <TaskMeta>{overdueLabel}</TaskMeta> : null}
           </div>
         </div>
 
         <div className={isCompact ? "flex flex-col gap-3" : "flex flex-col gap-3 lg:items-end"}>
-          <StatusActions task={task} />
-          <ManageTaskDetails availableProjects={availableProjects} task={task} />
+          {renderInlineActions ? <StatusActions task={task} /> : null}
+          <ManageTaskDetails
+            availableProjects={availableProjects}
+            includeStatusActions={!renderInlineActions}
+            task={task}
+          />
         </div>
       </div>
     </article>

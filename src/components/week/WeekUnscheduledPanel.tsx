@@ -46,20 +46,24 @@ export default function WeekUnscheduledPanel({
       }}
       className={`rounded-card border px-5 py-5 shadow-[0_24px_60px_rgba(0,0,0,0.18)] transition-colors ${
         isOver
-          ? "border-accent/35 bg-accent/[0.08]"
+          ? "border-accent/45 bg-accent/[0.12]"
           : "border-border bg-surface"
       }`}
     >
-      <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
+      <div className="sticky top-0 z-10 -mx-5 -mt-5 border-b border-border bg-surface/95 px-5 py-4 backdrop-blur-sm">
+        <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-accent">
+          Drop Zone
+        </p>
+        <div className="mt-2 flex items-start justify-between gap-4">
         <div>
           <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-text-muted">
             Unscheduled
           </p>
           <h3 className="mt-3 text-xl font-semibold tracking-tight text-text-primary">
-            Backlog panel
+            Backlog lane
           </h3>
           <p className="mt-3 text-sm leading-6 text-text-secondary">
-            Open tasks without a date stay here until they are pulled into a day lane.
+            Tasks without dates live here until pulled into a day lane.
           </p>
         </div>
 
@@ -70,6 +74,7 @@ export default function WeekUnscheduledPanel({
           <span className="rounded-pill border border-border bg-background px-3 py-1 text-xs text-text-secondary">
             {formatMinutesCompact(plannedMinutes) ?? "0m"} planned
           </span>
+        </div>
         </div>
       </div>
 
