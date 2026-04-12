@@ -70,15 +70,15 @@ function TimerStatus({ activeTimer }: Readonly<{ activeTimer: TopBarActiveTimer 
   if (!activeTimer) {
     return (
       <div
-        className="flex min-w-[14rem] items-center gap-3 rounded-card border border-border bg-surface px-4 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.18)]"
+        className="flex min-w-[14rem] items-center gap-3 rounded-full border border-border bg-surface px-4 py-2.5 shadow-none"
         title="Global timer status"
       >
         <span className="h-2.5 w-2.5 rounded-full bg-text-muted" />
         <div className="min-w-0">
-          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-text-muted">
+          <p className="text-[0.65rem] font-mono uppercase tracking-[0.08em] text-text-muted">
             Global Timer
           </p>
-          <p className="mt-1 text-sm font-medium text-text-secondary">
+          <p className="mt-1 text-sm text-text-secondary">
             No timer running
           </p>
         </div>
@@ -91,19 +91,19 @@ function TimerStatus({ activeTimer }: Readonly<{ activeTimer: TopBarActiveTimer 
 
   return (
     <div
-      className="flex min-w-[14rem] items-center gap-3 rounded-card border border-accent/20 bg-surface px-4 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.2)]"
+      className="flex min-w-[14rem] items-center gap-3 rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-2.5 shadow-none"
       title={`Running timer for ${activeTimer.taskTitle}`}
     >
-      <span className="h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_12px_rgba(34,197,94,0.65)]" />
+      <span className="h-2.5 w-2.5 rounded-full bg-[#16a34a]" />
       <div className="min-w-0">
-        <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-accent">
+        <p className="text-[0.65rem] font-mono uppercase tracking-[0.08em] text-[#16a34a]">
           Global Timer
         </p>
         <div className="mt-1 flex items-baseline gap-3">
-          <p className="font-mono text-lg font-semibold tracking-[0.08em] text-text-primary">
+          <p className="text-lg font-semibold tracking-[0.02em] text-[#16a34a]">
             {formatElapsedTime(elapsedMs)}
           </p>
-          <p className="truncate text-sm text-text-secondary">
+          <p className="truncate text-sm text-[#16a34a]">
             {activeTimer.taskTitle}
           </p>
         </div>
@@ -115,17 +115,21 @@ function TimerStatus({ activeTimer }: Readonly<{ activeTimer: TopBarActiveTimer 
 export default function TopBar({ user, activeTimer }: TopBarProps) {
   const pathname = usePathname();
   const title = getRouteTitle(pathname);
+  const isDashboard = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
 
   return (
-    <header className="fixed top-0 right-0 left-0 z-20 border-b border-border bg-background/92 backdrop-blur-xl lg:left-80">
+    <header className="fixed top-0 right-0 left-0 z-20 border-b border-border bg-background/96 backdrop-blur-xl lg:left-80">
       <div className="mx-auto flex h-20 w-full max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-mono uppercase tracking-[0.24em] text-text-muted">
+          <p className="text-[0.65rem] font-mono uppercase tracking-[0.08em] text-text-muted">
             Current Screen
           </p>
           <h1 className="mt-2 truncate text-2xl font-semibold tracking-tight text-text-primary">
             {title}
           </h1>
+          <span
+            className={`mt-2 block h-0.5 rounded-full bg-accent transition-all ${isDashboard ? "w-24" : "w-0"}`}
+          />
         </div>
 
         <div className="hidden flex-1 justify-center lg:flex">

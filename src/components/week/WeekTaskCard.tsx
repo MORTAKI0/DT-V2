@@ -21,7 +21,7 @@ export default function WeekTaskCard({
       role="button"
       tabIndex={0}
       aria-label={`Drag task ${task.title}`}
-      className="inline-flex h-8 w-8 items-center justify-center rounded-pill border border-border bg-background text-text-secondary transition-colors hover:text-text-primary"
+      className="inline-flex h-8 w-8 items-center justify-center rounded-pill border border-border bg-background text-[#d1d5db] transition-colors hover:text-text-primary"
       draggable
       onDragStart={(event) => {
         event.dataTransfer.setData("text/plain", task.id);
@@ -35,6 +35,7 @@ export default function WeekTaskCard({
 
   return (
     <TaskItemBase
+      className="group"
       dragHandle={dragHandle}
       isDragging={isDragging}
       task={task}

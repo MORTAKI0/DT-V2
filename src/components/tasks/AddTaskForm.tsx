@@ -29,7 +29,7 @@ function SubmitButton({
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex items-center justify-center rounded-pill bg-accent px-4 py-2.5 text-sm font-medium text-background transition-colors hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
+      className="inline-flex items-center justify-center rounded-pill bg-accent px-4 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? "Saving..." : label}
     </button>

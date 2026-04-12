@@ -2,10 +2,12 @@ import { test, expect } from '../fixtures';
 import { openManageTask, taskCard, uniqueTitle } from '../helpers/app';
 
 test.describe('today page', () => {
+  test.describe.configure({ mode: 'serial' });
+
   test('today route renders key sections @smoke', async ({ page }) => {
     await page.goto('/today');
-    await expect(page.getByRole('heading', { name: 'Capture the next task without leaving Today.' })).toBeVisible();
-    await expect(page.getByText('Quick Add')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Work the list' })).toBeVisible();
+    await expect(page.getByText('Add a task')).toBeVisible();
   });
 
   test('inline quick add creates task in list @smoke', async ({ page }) => {
@@ -18,7 +20,9 @@ test.describe('today page', () => {
     await quickAdd.getByLabel('Estimate').fill('30m');
     await quickAdd.getByRole('button', { name: 'Add task for today' }).click();
 
-    await expect(page.getByRole('heading', { name: title })).toBeVisible();
+    const card = taskCard(page, title);
+    await card.scrollIntoViewIfNeeded();
+    await expect(card).toBeVisible();
   });
 
   test('invalid estimate shows validation error', async ({ page }) => {
@@ -41,6 +45,8 @@ test.describe('today page', () => {
     await quickAdd.getByRole('button', { name: 'Add task for today' }).click();
 
     const card = taskCard(page, title);
+    await card.scrollIntoViewIfNeeded();
+    await expect(card).toBeVisible();
     await card.getByRole('button', { name: 'Mark in progress' }).click();
     await expect(card.getByText('In Progress')).toBeVisible();
 
@@ -72,7 +78,7 @@ test.describe('today page', () => {
     await updatedCard.getByText('Manage task').click();
     await updatedCard.getByRole('button', { name: 'Move to backlog' }).click();
 
-    await expect(updatedCard.getByText('Backlog')).toBeVisible();
+    await expect(page.getByRole('heading', { name: updated })).toHaveCount(0);
   });
 
   test('delete task removes it from the list', async ({ page }) => {

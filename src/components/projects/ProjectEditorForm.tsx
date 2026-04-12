@@ -74,7 +74,7 @@ export default function ProjectEditorForm({
       {project ? <input type="hidden" name="projectId" value={project.id} /> : null}
 
       <label className="block">
-        <span className="text-sm font-medium text-text-primary">Project name</span>
+        <span className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">New Project Name</span>
         <input
           autoComplete="off"
           defaultValue={project?.name ?? ""}
@@ -83,15 +83,15 @@ export default function ProjectEditorForm({
           placeholder="Velocity rebuild"
           required
           type="text"
-          className="mt-2 w-full rounded-control border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent"
+          className="mt-2 w-full rounded-[10px] border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent"
         />
       </label>
 
       <label className="block">
-        <span className="text-sm font-medium text-text-primary">Description</span>
+        <span className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Description</span>
         <textarea
           aria-describedby={descriptionId}
-          className="mt-2 min-h-28 w-full rounded-control border border-border bg-background px-4 py-3 text-sm leading-6 text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent"
+          className="mt-2 min-h-28 w-full rounded-[10px] border border-border bg-background px-4 py-3 text-sm leading-6 text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent"
           defaultValue={project?.description ?? ""}
           maxLength={400}
           name="description"
@@ -103,7 +103,7 @@ export default function ProjectEditorForm({
       </label>
 
       <fieldset>
-        <legend className="text-sm font-medium text-text-primary">Project color</legend>
+        <legend className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Priority</legend>
         <div className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-8">
           {PROJECT_COLOR_OPTIONS.map((option) => {
             const inputId = `${mode}-${project?.id ?? "new"}-${option.value.slice(1)}`;
@@ -152,11 +152,11 @@ export default function ProjectEditorForm({
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center justify-center rounded-pill bg-accent px-4 py-2.5 text-sm font-medium text-background transition-colors hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center rounded-[12px] bg-accent px-4 py-3.5 text-base font-semibold text-background transition-colors hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending
             ? "Saving..."
-            : submitLabel ?? (mode === "create" ? "Create project" : "Save changes")}
+            : submitLabel ?? (mode === "create" ? "Initialize Project" : "Save changes")}
         </button>
       </div>
     </form>

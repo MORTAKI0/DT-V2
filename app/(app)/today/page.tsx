@@ -1,10 +1,115 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
+import { Plus, Rocket } from "lucide-react";
 
 import AddTaskForm from "@/src/components/tasks/AddTaskForm";
 import OpenAddTaskButton from "@/src/components/tasks/OpenAddTaskButton";
 import TaskRow from "@/src/components/tasks/TaskRow";
 import TodayHeader from "@/src/components/tasks/TodayHeader";
 import { getTodayViewData } from "@/src/lib/tasks";
+
+const todayTheme = {
+  "--token-background": "#ffffff",
+  "--token-bg": "#ffffff",
+  "--token-surface": "#ffffff",
+  "--token-surface-elevated": "#f9fafb",
+  "--token-border": "#e5e7eb",
+  "--token-accent": "#22c55e",
+  "--token-accent-dark": "#16a34a",
+  "--token-warning": "#d97706",
+  "--token-danger": "#dc2626",
+  "--token-text-primary": "#111111",
+  "--token-text-secondary": "#6b7280",
+  "--token-text-muted": "#9ca3af",
+  "--token-radius-card": "12px",
+  "--token-radius-control": "10px",
+  "--token-radius-pill": "999px",
+} as CSSProperties;
+
+function getWeeklyBars(totalTasks: number, completedTasks: number, remainingTasks: number) {
+  const base = [36, 52, 44, 68, 58, 40, 28];
+  return base.map((height, index) => {
+    if (index >= 5) {
+      return { height: Math.max(24, height - 16), tone: "future" as const };
+    }
+
+    if (completedTasks === 0 && totalTasks === 0) {
+      return { height: 28 + index * 4, tone: "active" as const };
+    }
+
+    const lift = Math.min(26, completedTasks * 4 + Math.max(0, totalTasks - remainingTasks - 1) * 2);
+    return { height: Math.min(84, height + lift), tone: "active" as const };
+  });
+}
+
+function WeeklyProgressCard({
+  completed,
+  remaining,
+  total,
+}: Readonly<{
+  completed: number;
+  remaining: number;
+  total: number;
+}>) {
+  const goalPercent = total === 0 ? 0 : Math.round((completed / total) * 100);
+  const bars = getWeeklyBars(total, completed, remaining);
+  const labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+  return (
+    <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-5 py-5">
+      <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-[#9ca3af]">
+        Weekly Progress
+      </p>
+      <div className="mt-5 flex items-end justify-between gap-2">
+        {bars.map((bar, index) => (
+          <div key={labels[index]} className="flex flex-1 flex-col items-center gap-2">
+            <div className="flex h-[92px] w-full max-w-7 items-end">
+              <div
+                className={`w-full rounded-[4px] ${
+                  bar.tone === "active" ? "bg-[#22c55e]" : "bg-[#e5e7eb]"
+                }`}
+                style={{ height: `${bar.height}px` }}
+              />
+            </div>
+            <span className="text-[0.65rem] text-[#9ca3af]">{labels[index]}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-[#9ca3af]">
+            Daily Goal
+          </p>
+          <p className="text-sm font-semibold text-[#22c55e]">{goalPercent}%</p>
+        </div>
+        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#e5e7eb]">
+          <div
+            className="h-full rounded-full bg-[#22c55e]"
+            style={{ width: `${goalPercent}%` }}
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FocusSessionCard({ inProgressCount }: Readonly<{ inProgressCount: number }>) {
+  const title =
+    inProgressCount > 0 ? "Focus streak is live." : "Focus streak wants a first rep.";
+  const body =
+    inProgressCount > 0
+      ? "Current session already moving. Close loop before context leaks."
+      : "Start one task, keep noise low, and turn Today back into a sharp work surface.";
+
+  return (
+    <section className="rounded-[16px] bg-[#22c55e] px-5 py-5 text-white shadow-[0_24px_60px_rgba(34,197,94,0.18)]">
+      <Rocket className="h-5 w-5" />
+      <h3 className="mt-4 text-base font-semibold">{title}</h3>
+      <p className="mt-2 text-[0.8rem] leading-6 text-white/85">{body}</p>
+    </section>
+  );
+}
 
 export default async function TodayPage() {
   const {
@@ -18,154 +123,147 @@ export default async function TodayPage() {
 
   const hasTodayTasks = todayTasks.length > 0;
   const hasOverdueTasks = overdueTasks.length > 0;
+  const inProgressCount = todayTasks.filter((task) => task.status === "in_progress").length;
 
   return (
-    <div className="flex min-h-full flex-col gap-6 pb-10">
-      <TodayHeader
-        dateLabel={todayLabel}
-        overdueCount={overdueTasks.length}
-        summary={summary}
-      />
+    <div style={todayTheme} className="flex min-h-full flex-col pb-10 text-text-primary">
+      <div className="rounded-[32px] bg-white px-6 py-6 shadow-[0_40px_120px_rgba(17,24,39,0.08)] sm:px-8">
+        <TodayHeader
+          dateLabel={todayLabel}
+          overdueCount={overdueTasks.length}
+          summary={summary}
+        />
 
-      {hasOverdueTasks ? (
-        <section className="rounded-card border border-warning/20 bg-surface px-6 py-5 shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
-          <div className="flex flex-col gap-4 border-b border-warning/10 pb-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-sm font-mono uppercase tracking-[0.24em] text-warning">
-                Overdue
-              </p>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-text-primary">
-                Clear the carryover before it starts driving the day.
-              </h2>
-              <p className="mt-3 text-sm leading-7 text-text-secondary">
-                These tasks were scheduled before today and are still open. Close them, move them forward, or plan around them before the queue gets noisy.
-              </p>
-            </div>
+        <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1.7fr)_20rem]">
+          <div className="space-y-6">
+            {hasOverdueTasks ? (
+              <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-5">
+                <div className="flex flex-col gap-4 border-b border-[#e5e7eb] pb-5 lg:flex-row lg:items-end lg:justify-between">
+                  <div className="max-w-2xl">
+                    <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-[#9ca3af]">
+                      Carryover
+                    </p>
+                    <h2 className="mt-3 text-xl font-semibold tracking-[-0.03em] text-[#111111]">
+                      Clear overdue work before fresh tasks start slipping.
+                    </h2>
+                    <p className="mt-2 text-sm text-text-secondary">
+                      Recovery first. Remove stale commitments, then let today breathe.
+                    </p>
+                  </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <OpenAddTaskButton className="inline-flex items-center justify-center rounded-pill bg-accent px-4 py-3 text-sm font-medium text-background transition-colors hover:bg-accent-dark">
-                Add recovery task
-              </OpenAddTaskButton>
-              <Link
-                href="/week"
-                className="inline-flex items-center justify-center rounded-pill border border-border px-4 py-3 text-sm text-text-secondary transition-colors hover:bg-surface-elevated hover:text-text-primary"
-              >
-                Review week
-              </Link>
-            </div>
-          </div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <OpenAddTaskButton className="inline-flex items-center justify-center rounded-full bg-[#22c55e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#16a34a]">
+                      Add recovery task
+                    </OpenAddTaskButton>
+                    <Link
+                      href="/week"
+                      className="inline-flex items-center justify-center rounded-full border border-[#e5e7eb] px-4 py-2.5 text-sm text-text-secondary transition-colors hover:bg-[#f9fafb] hover:text-[#111111]"
+                    >
+                      Review week
+                    </Link>
+                  </div>
+                </div>
 
-          <div className="mt-5 flex flex-col gap-3">
-            {overdueTasks.map((task) => (
-              <TaskRow
-                availableProjects={availableProjects}
-                key={task.id}
-                task={task}
-                todayDateKey={todayDateKey}
-              />
-            ))}
-          </div>
-        </section>
-      ) : null}
+                <div className="mt-5 flex flex-col gap-3">
+                  {overdueTasks.map((task) => (
+                    <TaskRow
+                      availableProjects={availableProjects}
+                      key={task.id}
+                      task={task}
+                      todayDateKey={todayDateKey}
+                    />
+                  ))}
+                </div>
+              </section>
+            ) : null}
 
-      <section className="rounded-card border border-border bg-surface px-6 py-5 shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
-        <div className="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-sm font-mono uppercase tracking-[0.24em] text-text-muted">
-              Planned Today
-            </p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-text-primary">
-              {hasTodayTasks
-                ? "Work the list in the order it needs attention."
-                : "No tasks are scheduled for today yet."}
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-text-secondary">
-              {hasTodayTasks
-                ? "In-progress work sits first, queued tasks follow, and completed items stay visible without overwhelming the scan."
-                : hasOverdueTasks
-                  ? "You are not blocked, but today has no explicit plan yet. Recover the carryover or queue the next concrete step."
-                  : "Start small. Queue the first task you want to close and let Today become the working list instead of an empty promise."}
-            </p>
-          </div>
+            <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-5">
+              <div className="flex flex-col gap-4 border-b border-[#e5e7eb] pb-5 lg:flex-row lg:items-end lg:justify-between">
+                <div className="max-w-2xl">
+                  <h2 className="text-[1.25rem] font-semibold tracking-[-0.03em] text-[#111111]">
+                    Work the list
+                  </h2>
+                  <p className="mt-2 text-sm text-text-secondary">
+                    Order it needs attention.
+                  </p>
+                </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <OpenAddTaskButton className="inline-flex items-center justify-center rounded-pill bg-accent px-4 py-3 text-sm font-medium text-background transition-colors hover:bg-accent-dark">
-              Add task for today
-            </OpenAddTaskButton>
-            <Link
-              href="/projects"
-              className="inline-flex items-center justify-center rounded-pill border border-border px-4 py-3 text-sm text-text-secondary transition-colors hover:bg-surface-elevated hover:text-text-primary"
-            >
-              Browse projects
-            </Link>
-          </div>
-        </div>
-
-        {hasTodayTasks ? (
-          <div className="mt-5 flex flex-col gap-3">
-            {todayTasks.map((task) => (
-              <TaskRow
-                availableProjects={availableProjects}
-                key={task.id}
-                task={task}
-                todayDateKey={todayDateKey}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-5 rounded-card border border-dashed border-border bg-background/50 px-5 py-8">
-            <div className="max-w-2xl">
-              <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-text-muted">
-                Empty State
-              </p>
-              <h3 className="mt-3 text-xl font-semibold tracking-tight text-text-primary">
-                {hasOverdueTasks
-                  ? "Nothing new is scheduled today."
-                  : "Today is open and waiting for a plan."}
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-text-secondary">
-                {hasOverdueTasks
-                  ? "Use the overdue list to recover first, then add the next focused task so the rest of the day has a clean target."
-                  : "Capture the next task, or step back into Week and Projects if you need to decide what deserves the slot."}
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <OpenAddTaskButton className="inline-flex items-center justify-center rounded-pill bg-accent px-4 py-3 text-sm font-medium text-background transition-colors hover:bg-accent-dark">
-                  Open add-task modal
-                </OpenAddTaskButton>
-                <Link
-                  href="/week"
-                  className="inline-flex items-center justify-center rounded-pill border border-border px-4 py-3 text-sm text-text-secondary transition-colors hover:bg-surface-elevated hover:text-text-primary"
-                >
-                  Review week
-                </Link>
+                <div className="flex flex-wrap items-center gap-3">
+                  <OpenAddTaskButton className="inline-flex items-center justify-center rounded-full bg-[#22c55e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#16a34a]">
+                    Add task for today
+                  </OpenAddTaskButton>
+                  <Link
+                    href="/projects"
+                    className="inline-flex items-center justify-center rounded-full border border-[#e5e7eb] px-4 py-2.5 text-sm text-text-secondary transition-colors hover:bg-[#f9fafb] hover:text-[#111111]"
+                  >
+                    Browse projects
+                  </Link>
+                </div>
               </div>
-            </div>
-          </div>
-        )}
 
-        <div className="mt-5 border-t border-border pt-5">
-          <p className="text-sm font-mono uppercase tracking-[0.24em] text-text-muted">
-            Quick Add
-          </p>
-          <h3 className="mt-3 text-xl font-semibold tracking-tight text-text-primary">
-            Capture the next task without leaving Today.
-          </h3>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-text-secondary">
-            New tasks can land directly in today&apos;s working list, or be routed into
-            backlog and projects with the same shared create flow.
-          </p>
-          <div className="mt-5 rounded-card border border-border bg-background/50">
-            <AddTaskForm
-              availableProjects={availableProjects}
-              defaultScheduledDate={todayDateKey}
-              submitLabel="Add task for today"
-              titlePlaceholder="Close navigation polish"
-              variant="inline"
-            />
+              {hasTodayTasks ? (
+                <div className="mt-5 flex flex-col gap-3">
+                  {todayTasks.map((task) => (
+                    <TaskRow
+                      availableProjects={availableProjects}
+                      key={task.id}
+                      task={task}
+                      todayDateKey={todayDateKey}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-5 rounded-[10px] border border-dashed border-[#d1d5db] px-5 py-8">
+                  <div className="max-w-2xl">
+                    <h3 className="text-base font-medium text-[#111111]">
+                      {hasOverdueTasks
+                        ? "Nothing new is scheduled yet."
+                        : "Today is open and waiting for a first move."}
+                    </h3>
+                    <p className="mt-2 text-sm text-text-secondary">
+                      {hasOverdueTasks
+                        ? "Recover carryover first, then queue next concrete task."
+                        : "Add one task and give the day a visible center of gravity."}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              <div className="mt-5 rounded-[10px] border-[1.5px] border-dashed border-[#d1d5db] px-5 py-4">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#f0fdf4] text-[#22c55e]">
+                    <Plus className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium text-[#374151]">Add a task</p>
+                    <p className="mt-1 text-xs text-text-secondary">
+                      Drop next task straight into today without leaving list.
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-4 rounded-[10px] bg-[#f9fafb]">
+                  <AddTaskForm
+                    availableProjects={availableProjects}
+                    defaultScheduledDate={todayDateKey}
+                    submitLabel="Add task for today"
+                    titlePlaceholder="Close navigation polish"
+                    variant="inline"
+                  />
+                </div>
+              </div>
+            </section>
           </div>
+
+          <aside className="space-y-4">
+            <WeeklyProgressCard
+              completed={summary.completed}
+              remaining={summary.remaining}
+              total={summary.total}
+            />
+            <FocusSessionCard inProgressCount={inProgressCount} />
+          </aside>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

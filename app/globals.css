@@ -2,6 +2,8 @@
 
 :root {
   color-scheme: dark;
+  --font-app-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-display-metric: "Impact", "Arial Black", "Copperplate Gothic Bold", sans-serif;
   --token-background: #0a0a0a;
   --token-bg: var(--token-background);
   --token-surface: #111111;
@@ -32,8 +34,8 @@
   --color-text-primary: var(--token-text-primary);
   --color-text-secondary: var(--token-text-secondary);
   --color-text-muted: var(--token-text-muted);
-  --font-sans: var(--font-dm-sans);
-  --font-mono: var(--font-dm-mono);
+  --font-sans: var(--font-app-sans);
+  --font-mono: var(--font-app-sans);
   --radius-card: var(--token-radius-card);
   --radius-control: var(--token-radius-control);
   --radius-pill: var(--token-radius-pill);
@@ -48,5 +50,31 @@ body {
   min-height: 100vh;
   background: var(--token-background);
   color: var(--token-text-primary);
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-app-sans);
+  font-weight: 700;
+}
+
+:where(p, span, label, input, select, textarea, summary, li, a) {
+  font-family: var(--font-app-sans);
+  font-weight: 500;
+}
+
+:where(button) {
+  font-family: var(--font-app-sans);
+  font-weight: 600;
+}
+
+a.inline-flex {
+  font-weight: 600;
+}
+
+.font-mono {
+  font-family: var(--font-app-sans) !important;
+  font-weight: 500;
+}
+
+.font-display-metric {
+  font-family: var(--font-display-metric);
+  font-weight: 900;
+  letter-spacing: -0.02em;
 }

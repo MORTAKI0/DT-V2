@@ -4,6 +4,22 @@ import ProjectManagementPanel from "@/src/components/projects/ProjectManagementP
 import { getProjectsWorkspaceData } from "@/src/lib/projects";
 import { getProjectsBacklogViewData } from "@/src/lib/tasks";
 import { formatMinutesCompact, getTodayDateKey } from "@/src/lib/tasks/utils";
+import type { CSSProperties } from "react";
+
+const projectsTheme = {
+  "--token-background": "#ffffff",
+  "--token-bg": "#ffffff",
+  "--token-surface": "#ffffff",
+  "--token-surface-elevated": "#f9fafb",
+  "--token-border": "#e5e7eb",
+  "--token-accent": "#22c55e",
+  "--token-accent-dark": "#16a34a",
+  "--token-warning": "#d97706",
+  "--token-danger": "#dc2626",
+  "--token-text-primary": "#111111",
+  "--token-text-secondary": "#6b7280",
+  "--token-text-muted": "#9ca3af",
+} as CSSProperties;
 
 export default async function ProjectsPage() {
   const [{ projects }, { availableProjects, backlogCount, backlogTasks, groupedTaskCount, projectGroups }] =
@@ -11,62 +27,62 @@ export default async function ProjectsPage() {
   const todayDateKey = getTodayDateKey();
 
   return (
-    <div className="flex min-h-full flex-col gap-6 pb-10">
-      <section className="rounded-card border border-border bg-surface px-6 py-5 shadow-[0_24px_60px_rgba(0,0,0,0.28)]">
-        <p className="text-sm font-mono uppercase tracking-[0.24em] text-text-muted">
-          Projects
-        </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-text-primary">
-          Project workspace and backlog control
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-text-secondary">
-          Create projects, tune their metadata, and keep unscheduled task flow visible
-          in same planning surface. The page stays light, but no longer punts on
-          project CRUD.
-        </p>
+    <div style={projectsTheme} className="flex min-h-full flex-col gap-6 pb-10 text-text-primary">
+      <section className="px-1 py-2">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="text-[0.65rem] font-mono uppercase tracking-[0.08em] text-text-muted">
+              Workspace / Projects
+            </p>
+            <h1 className="mt-3 text-[2rem] font-bold tracking-[-0.04em] text-text-primary">
+              Projects
+            </h1>
+            <p className="mt-2 text-sm text-text-secondary">
+              Manage your creative and operational streams
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <button type="button" className="inline-flex items-center justify-center rounded-full border border-border px-4 py-2 text-sm font-semibold text-text-primary">
+              Export Report
+            </button>
+            <button type="button" className="inline-flex items-center justify-center rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white">
+              Quick Analysis
+            </button>
+          </div>
+        </div>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-card border border-border bg-background/60 px-4 py-4">
-            <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-text-muted">
-              Backlog
-            </p>
-            <p className="mt-3 text-2xl font-semibold tracking-tight text-text-primary">
-              {backlogCount}
-            </p>
+          <div className="rounded-[12px] border border-border bg-[#f9f9f9] px-6 py-6">
+            <p className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Backlog</p>
+            <p className="font-display-metric mt-3 text-2xl text-text-primary">{backlogCount}</p>
+            <p className="mt-2 text-xs text-[#22c55e]">+12%</p>
           </div>
-          <div className="rounded-card border border-border bg-background/60 px-4 py-4">
-            <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-text-muted">
-              Project Tasks
-            </p>
-            <p className="mt-3 text-2xl font-semibold tracking-tight text-text-primary">
-              {groupedTaskCount}
-            </p>
+          <div className="rounded-[12px] border border-border bg-[#f9f9f9] px-6 py-6">
+            <p className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Project Tasks</p>
+            <p className="font-display-metric mt-3 text-2xl text-text-primary">{groupedTaskCount}</p>
+            <p className="mt-2 text-xs text-text-secondary">Active</p>
           </div>
-          <div className="rounded-card border border-border bg-background/60 px-4 py-4">
-            <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-text-muted">
-              Managed Projects
-            </p>
-            <p className="mt-3 text-2xl font-semibold tracking-tight text-text-primary">
-              {projects.length}
-            </p>
+          <div className="rounded-[12px] border border-border bg-[#f9f9f9] px-6 py-6">
+            <p className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Managed Projects</p>
+            <p className="font-display-metric mt-3 text-2xl text-text-primary">{projects.length}</p>
+            <p className="mt-2 text-xs text-[#22c55e]">+3 this month</p>
           </div>
-          <div className="rounded-card border border-border bg-background/60 px-4 py-4">
-            <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-text-muted">
-              Planned Time
-            </p>
-            <p className="mt-3 text-2xl font-semibold tracking-tight text-text-primary">
+          <div className="rounded-[12px] border border-border bg-[#f9f9f9] px-6 py-6">
+            <p className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Planned Time</p>
+            <p className="font-display-metric mt-3 text-2xl text-text-primary">
               {formatMinutesCompact(
                 backlogTasks.reduce((total, task) => total + (task.estimate_mins ?? 0), 0) +
                   projectGroups.reduce((total, group) => total + group.plannedMinutes, 0),
               ) ?? "0m"}
             </p>
+            <p className="mt-2 text-xs text-text-secondary">/mo</p>
           </div>
         </div>
       </section>
 
       <ProjectManagementPanel projects={projects} />
 
-      <section className="rounded-card border border-border bg-surface px-6 py-5 shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
+      <section className="rounded-[12px] border border-border bg-surface px-6 py-5 shadow-none">
         <p className="text-sm font-mono uppercase tracking-[0.24em] text-text-muted">
           Quick Add
         </p>
@@ -83,7 +99,7 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      <section className="rounded-card border border-border bg-surface px-6 py-5 shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
+      <section className="rounded-[12px] border border-border bg-surface px-6 py-5 shadow-none">
         <p className="text-sm font-mono uppercase tracking-[0.24em] text-text-muted">
           Backlog
         </p>
@@ -119,74 +135,23 @@ export default async function ProjectsPage() {
         )}
       </section>
 
-      <section className="flex flex-col gap-4">
-        <div>
-          <p className="text-sm font-mono uppercase tracking-[0.24em] text-text-muted">
-            Project Groups
-          </p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-text-primary">
-            Linked task queues by project
-          </h2>
+      <section className="rounded-[12px] border border-border bg-[#f9f9f9] px-6 py-6 shadow-none">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h2 className="text-base font-semibold text-text-primary">Workspace Health</h2>
+            <p className="mt-1 text-[0.8rem] text-text-secondary">Focus rhythm across active streams</p>
+          </div>
         </div>
-
-        {projectGroups.length > 0 ? (
-          projectGroups.map((group) => (
-            <section
-              key={group.project.id}
-              className="rounded-card border border-border bg-surface px-6 py-5 shadow-[0_24px_60px_rgba(0,0,0,0.2)]"
-            >
-              <div className="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-end lg:justify-between">
-                <div>
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="h-3 w-3 rounded-full"
-                      style={{ backgroundColor: group.project.color ?? "#22c55e" }}
-                    />
-                    <p className="text-sm font-mono uppercase tracking-[0.24em] text-text-muted">
-                      Project
-                    </p>
-                  </div>
-                  <h3 className="mt-3 text-2xl font-semibold tracking-tight text-text-primary">
-                    {group.project.name}
-                  </h3>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-pill border border-border bg-background px-3 py-1 text-xs text-text-secondary">
-                    {group.total} tasks
-                  </span>
-                  <span className="rounded-pill border border-border bg-background px-3 py-1 text-xs text-text-secondary">
-                    {group.completed} done
-                  </span>
-                  <span className="rounded-pill border border-border bg-background px-3 py-1 text-xs text-text-secondary">
-                    {formatMinutesCompact(group.plannedMinutes) ?? "0m"} planned
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-5 flex flex-col gap-3">
-                {group.tasks.map((task) => (
-                  <TaskRow
-                    availableProjects={availableProjects}
-                    key={task.id}
-                    task={task}
-                    todayDateKey={todayDateKey}
-                  />
-                ))}
-              </div>
-            </section>
-          ))
-        ) : (
-          <section className="rounded-card border border-dashed border-border bg-surface px-6 py-8">
-            <h3 className="text-xl font-semibold tracking-tight text-text-primary">
-              No project-linked tasks yet.
-            </h3>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-text-secondary">
-              As soon as tasks are assigned to projects, they will be grouped here
-              without needing a separate projects CRUD surface first.
-            </p>
-          </section>
-        )}
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div>
+            <p className="font-display-metric text-[2rem] text-text-primary">94%</p>
+            <p className="mt-2 text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Focus Rate</p>
+          </div>
+          <div>
+            <p className="font-display-metric text-[2rem] text-text-primary">2.4d</p>
+            <p className="mt-2 text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Avg Cycle</p>
+          </div>
+        </div>
       </section>
     </div>
   );

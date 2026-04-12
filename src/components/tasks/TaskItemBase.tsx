@@ -438,6 +438,8 @@ export default function TaskItemBase({
 }: TaskItemBaseProps) {
   const [isManageTaskModalOpen, setIsManageTaskModalOpen] = useState(false);
   const isCompact = variant === "compact";
+  const isInProgress = task.status === "in_progress";
+  const isDone = task.status === "done";
   const scheduleLabel = task.scheduled_date
     ? getScheduledDateLabel(task.scheduled_date, todayDateKey)
     : "Backlog";
@@ -452,6 +454,12 @@ export default function TaskItemBase({
     task.project?.name ? `Project ${task.project.name}` : null,
   ].filter(Boolean);
 
+  const comfortableStatusClassName = isInProgress
+    ? "border-[#22c55e] text-[#16a34a]"
+    : isDone
+      ? "border-[#d1d5db] bg-[#f3f4f6] text-[#6b7280]"
+      : "border-[#d1d5db] text-[#6b7280]";
+
   const renderInlineActions = !isCompact;
 
   return (
@@ -459,7 +467,9 @@ export default function TaskItemBase({
       className={
         `${isCompact
           ? "rounded-card border border-border bg-surface px-3 py-3 shadow-[0_16px_32px_rgba(0,0,0,0.2)]"
-          : "rounded-card border border-border bg-surface px-4 py-4 shadow-[0_16px_40px_rgba(0,0,0,0.16)]"} ${
+          : `rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-4 shadow-none ${
+              isInProgress ? "border-l-[3px] border-l-[#22c55e] bg-[rgba(34,197,94,0.04)] pl-[13px]" : ""
+            }`} ${
           isDragging ? "opacity-70 ring-1 ring-accent/30" : ""
         } ${className ?? ""}`
       }
@@ -475,35 +485,47 @@ export default function TaskItemBase({
           <div className="flex items-start justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               {dragHandle}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              {overdueLabel ? (
+                <span className="shrink-0 rounded-full border border-[#fcd34d] bg-[#fffbeb] px-2.5 py-1 text-[0.65rem] font-medium uppercase tracking-[0.08em] text-[#d97706]">
+                  Overdue
+                </span>
+              ) : null}
               <span
-                className={`rounded-pill border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.18em] ${getTaskStatusTone(task.status)}`}
+                className={
+                  isCompact
+                    ? `rounded-pill border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.18em] ${getTaskStatusTone(task.status)}`
+                    : `rounded-full border px-2.5 py-1 text-[0.7rem] font-medium uppercase tracking-[0.08em] ${comfortableStatusClassName}`
+                }
               >
                 {getTaskStatusLabel(task.status)}
               </span>
             </div>
-
-            {overdueLabel ? (
-              <span className="shrink-0 rounded-pill border border-warning/20 bg-warning/10 px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.16em] text-warning">
-                Overdue
-              </span>
-            ) : null}
           </div>
 
           <h3
             className={
               isCompact
-                ? "mt-3 text-sm font-semibold leading-6 text-text-primary [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden break-words"
-                : "mt-3 text-lg font-semibold tracking-tight text-text-primary break-words"
+                ? "mt-3 text-sm font-medium leading-6 text-text-primary [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden break-words"
+                : "mt-3 text-[0.9375rem] font-medium leading-6 text-[#111111] break-words"
             }
           >
             {task.title}
           </h3>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            {meta.map((item) => (
-              <TaskMeta key={item}>{item}</TaskMeta>
-            ))}
-          </div>
+          {isCompact ? (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              {meta.map((item) => (
+                <TaskMeta key={item}>{item}</TaskMeta>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-1 text-xs text-text-secondary">
+              {meta.join(" • ")}
+            </p>
+          )}
         </div>
 
         <div className={isCompact ? "flex flex-col gap-3" : "flex flex-col gap-3 lg:items-end"}>
@@ -513,7 +535,7 @@ export default function TaskItemBase({
               <button
                 type="button"
                 onClick={() => setIsManageTaskModalOpen(true)}
-                className="inline-flex items-center justify-center rounded-pill border border-border px-4 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-surface-elevated hover:text-text-primary"
+                className="inline-flex items-center justify-center rounded-pill border border-border px-4 py-2 text-sm font-semibold text-text-secondary transition-colors hover:bg-surface-elevated hover:text-text-primary"
               >
                 Manage task
               </button>

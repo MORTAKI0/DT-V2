@@ -1,6 +1,7 @@
 "use client";
 
 import { useDroppable } from "@dnd-kit/core";
+import { Plus } from "lucide-react";
 
 import type { TaskListItem } from "@/src/lib/tasks";
 import { formatMinutesCompact } from "@/src/lib/tasks/utils";
@@ -44,37 +45,26 @@ export default function WeekUnscheduledPanel({
           onNativeDropTask(taskId);
         }
       }}
-      className={`rounded-card border px-5 py-5 shadow-[0_24px_60px_rgba(0,0,0,0.18)] transition-colors ${
-        isOver
-          ? "border-accent/45 bg-accent/[0.12]"
-          : "border-border bg-surface"
+      className={`rounded-[12px] border px-5 py-5 shadow-none transition-colors ${
+        isOver ? "border-accent/45 bg-accent/[0.12]" : "border-[#d1d5db] bg-[#f0f0f0]"
       }`}
     >
-      <div className="sticky top-0 z-10 -mx-5 -mt-5 border-b border-border bg-surface/95 px-5 py-4 backdrop-blur-sm">
-        <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-accent">
-          Drop Zone
-        </p>
+      <div className="sticky top-0 z-10 -mx-5 -mt-5 border-b border-[#d1d5db] bg-[#f0f0f0]/95 px-5 py-4 backdrop-blur-sm">
         <div className="mt-2 flex items-start justify-between gap-4">
-        <div>
-          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-text-muted">
-            Unscheduled
-          </p>
-          <h3 className="mt-3 text-xl font-semibold tracking-tight text-text-primary">
-            Backlog lane
-          </h3>
-          <p className="mt-3 text-sm leading-6 text-text-secondary">
-            Tasks without dates live here until pulled into a day lane.
-          </p>
-        </div>
+          <div>
+            <p className="text-[0.65rem] font-mono uppercase tracking-[0.08em] text-text-muted">
+              Backlog
+            </p>
+          </div>
 
-        <div className="flex flex-col items-end gap-2">
-          <span className="rounded-pill border border-border bg-background px-3 py-1 text-xs text-text-secondary">
-            {tasks.length} tasks
-          </span>
-          <span className="rounded-pill border border-border bg-background px-3 py-1 text-xs text-text-secondary">
-            {formatMinutesCompact(plannedMinutes) ?? "0m"} planned
-          </span>
-        </div>
+          <div className="flex flex-col items-end gap-2">
+            <span className="rounded-full bg-[#e5e7eb] px-3 py-1 text-xs text-[#374151]">
+              {tasks.length} tasks
+            </span>
+            <span className="rounded-full bg-white px-3 py-1 text-xs text-text-secondary">
+              {formatMinutesCompact(plannedMinutes) ?? "0m"} planned
+            </span>
+          </div>
         </div>
       </div>
 
@@ -88,9 +78,10 @@ export default function WeekUnscheduledPanel({
             />
           ))
         ) : (
-          <div className="rounded-card border border-dashed border-border bg-background/50 px-4 py-5">
-            <p className="text-sm font-medium text-text-primary">Backlog is clear.</p>
-            <p className="mt-2 text-sm leading-6 text-text-secondary">
+          <div className="rounded-[8px] border-[1.5px] border-dashed border-[#d1d5db] bg-white px-4 py-5 text-center">
+            <Plus className="mx-auto h-5 w-5 text-text-muted" />
+            <p className="mt-3 text-sm font-medium text-text-primary">Add task</p>
+            <p className="mt-1 text-[0.8rem] text-text-muted">
               Drop a task here to unschedule it without losing visibility.
             </p>
           </div>

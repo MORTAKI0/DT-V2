@@ -62,7 +62,7 @@ export default function Sidebar({ user }: SidebarProps) {
           <button
             type="button"
             onClick={openAddTaskModal}
-            className="mt-3 inline-flex w-full items-center justify-between rounded-pill bg-accent px-4 py-3 text-sm font-medium text-background transition-colors hover:bg-accent-dark"
+            className="mt-3 inline-flex w-full items-center justify-between rounded-pill bg-accent px-4 py-3 text-sm font-semibold text-background transition-colors hover:bg-accent-dark"
           >
             <span className="inline-flex items-center gap-2">
               <Plus className="h-4 w-4" />

@@ -164,6 +164,7 @@ export function taskCard(page: Page, title: string): Locator {
 
 export async function openManageTask(page: Page, title: string) {
   const card = taskCard(page, title);
+  await card.scrollIntoViewIfNeeded();
   await expect(card).toBeVisible();
   await card.getByText('Manage task').click();
   return card;
