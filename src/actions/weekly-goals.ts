@@ -27,6 +27,78 @@ async function getAuthenticatedClient() {
   };
 }
 
+async function saveWeeklyGoalWithoutConflictTarget(
+  userId: string,
+  weekStart: string,
+  goalText: string,
+) {
+  const supabase = await createClient();
+  const { data: existingGoals, error: selectError } = await supabase
+    .from("weekly_goals")
+    .select("id, created_at")
+    .eq("user_id", userId)
+    .eq("week_start", weekStart)
+    .order("created_at", { ascending: false });
+
+  if (selectError) {
+    throw new Error(selectError.message || "Could not check the existing weekly goal.");
+  }
+
+  const [goalToKeep, ...duplicateGoals] = existingGoals ?? [];
+
+  if (duplicateGoals.length > 0) {
+    const duplicateIds = duplicateGoals
+      .map((goal) => goal.id)
+      .filter((goalId): goalId is string => Boolean(goalId));
+
+    if (duplicateIds.length > 0) {
+      const { error: deleteError } = await supabase
+        .from("weekly_goals")
+        .delete()
+        .in("id", duplicateIds)
+        .eq("user_id", userId);
+
+      if (deleteError) {
+        throw new Error(deleteError.message || "Could not clean up duplicate weekly goals.");
+      }
+    }
+  }
+
+  if (goalToKeep?.id) {
+    const { data, error } = await supabase
+      .from("weekly_goals")
+      .update({
+        goal_text: goalText,
+      })
+      .eq("id", goalToKeep.id)
+      .eq("user_id", userId)
+      .select("goal_text")
+      .single();
+
+    if (error) {
+      throw new Error(error.message || "Could not update the weekly goal.");
+    }
+
+    return data;
+  }
+
+  const { data, error } = await supabase
+    .from("weekly_goals")
+    .insert({
+      user_id: userId,
+      week_start: weekStart,
+      goal_text: goalText,
+    })
+    .select("goal_text")
+    .single();
+
+  if (error) {
+    throw new Error(error.message || "Could not create the weekly goal.");
+  }
+
+  return data;
+}
+
 export async function upsertWeeklyGoal(
   _prevState: WeeklyGoalFormState,
   formData: FormData,
@@ -40,6 +112,7 @@ export async function upsertWeeklyGoal(
     return {
       goalText: `${formData.get("goalText") ?? ""}`.trim(),
       message: parsed.error.issues[0]?.message ?? "Weekly goal is invalid.",
+      savedGoalText: "",
       status: "error",
     };
   }
@@ -61,25 +134,36 @@ export async function upsertWeeklyGoal(
       .select("goal_text")
       .single();
 
-    if (error) {
+    if (error && !error.message.includes("ON CONFLICT specification")) {
       return {
         goalText: parsed.data.goalText,
         message: error.message || "Could not save the weekly goal.",
+        savedGoalText: "",
         status: "error",
       };
     }
 
+    const persistedGoal =
+      data ??
+      (await saveWeeklyGoalWithoutConflictTarget(
+        userId,
+        parsed.data.weekStart,
+        parsed.data.goalText,
+      ));
+
     revalidatePath("/week");
 
     return {
-      goalText: data.goal_text ?? parsed.data.goalText,
+      goalText: persistedGoal.goal_text ?? parsed.data.goalText,
       message: "Weekly goal saved.",
+      savedGoalText: persistedGoal.goal_text ?? parsed.data.goalText,
       status: "success",
     };
   } catch (error) {
     return {
       goalText: parsed.data.goalText,
       message: error instanceof Error ? error.message : "Could not save the weekly goal.",
+      savedGoalText: "",
       status: "error",
     };
   }

@@ -5,7 +5,9 @@ import dotenv from 'dotenv';
 dotenv.config({ path: '.env.test', override: false });
 dotenv.config({ path: '.env.local', override: false });
 
-const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:3000';
+const testPort = process.env.PLAYWRIGHT_PORT ?? '3100';
+const baseURL = process.env.BASE_URL ?? `http://127.0.0.1:${testPort}`;
+const shouldReuseExistingServer = process.env.PLAYWRIGHT_REUSE_SERVER !== '0';
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -62,9 +64,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm dev',
+    command: `pnpm exec next dev --hostname 127.0.0.1 --port ${testPort}`,
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: shouldReuseExistingServer,
     timeout: 120_000,
   },
 });

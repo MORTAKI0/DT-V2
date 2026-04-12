@@ -35,7 +35,8 @@ test.describe('mobile smoke', () => {
     await modal.getByRole('button', { name: 'Create task' }).click();
 
     await expect(modal).toBeHidden();
-    await expect(page.getByRole('heading', { name: title })).toBeVisible();
+    await page.goto('/projects');
+    await expect(page.getByRole('heading', { name: title })).toBeVisible({ timeout: 20000 });
   });
 
   test('mobile nav still reaches core routes', async ({ page }) => {

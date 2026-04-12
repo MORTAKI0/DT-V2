@@ -1,11 +1,13 @@
 import AddTaskForm from "@/src/components/tasks/AddTaskForm";
 import TaskRow from "@/src/components/tasks/TaskRow";
+import ProjectManagementPanel from "@/src/components/projects/ProjectManagementPanel";
+import { getProjectsWorkspaceData } from "@/src/lib/projects";
 import { getProjectsBacklogViewData } from "@/src/lib/tasks";
 import { formatMinutesCompact, getTodayDateKey } from "@/src/lib/tasks/utils";
 
 export default async function ProjectsPage() {
-  const { availableProjects, backlogCount, backlogTasks, groupedTaskCount, projectGroups } =
-    await getProjectsBacklogViewData();
+  const [{ projects }, { availableProjects, backlogCount, backlogTasks, groupedTaskCount, projectGroups }] =
+    await Promise.all([getProjectsWorkspaceData(), getProjectsBacklogViewData()]);
   const todayDateKey = getTodayDateKey();
 
   return (
@@ -15,12 +17,12 @@ export default async function ProjectsPage() {
           Projects
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-text-primary">
-          Backlog and project task surface
+          Project workspace and backlog control
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-text-secondary">
-          This is the interim projects slice: backlog stays visible, project-linked
-          tasks stay grouped, and the shared task contract lands before full
-          project management UI.
+          Create projects, tune their metadata, and keep unscheduled task flow visible
+          in same planning surface. The page stays light, but no longer punts on
+          project CRUD.
         </p>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -42,10 +44,10 @@ export default async function ProjectsPage() {
           </div>
           <div className="rounded-card border border-border bg-background/60 px-4 py-4">
             <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-text-muted">
-              Active Projects
+              Managed Projects
             </p>
             <p className="mt-3 text-2xl font-semibold tracking-tight text-text-primary">
-              {availableProjects.length}
+              {projects.length}
             </p>
           </div>
           <div className="rounded-card border border-border bg-background/60 px-4 py-4">
@@ -61,6 +63,8 @@ export default async function ProjectsPage() {
           </div>
         </div>
       </section>
+
+      <ProjectManagementPanel projects={projects} />
 
       <section className="rounded-card border border-border bg-surface px-6 py-5 shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
         <p className="text-sm font-mono uppercase tracking-[0.24em] text-text-muted">

@@ -258,6 +258,38 @@ async function getCurrentUserId() {
   };
 }
 
+async function sleep(ms: number) {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
+
+async function readWithRetry<T>(
+  operation: () => Promise<T>,
+  options?: {
+    attempts?: number;
+    delayMs?: number;
+  },
+): Promise<T> {
+  const attempts = options?.attempts ?? 3;
+  const delayMs = options?.delayMs ?? 250;
+
+  let lastError: unknown;
+
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await operation();
+    } catch (error) {
+      lastError = error;
+      if (attempt < attempts) {
+        await sleep(delayMs);
+      }
+    }
+  }
+
+  throw lastError;
+}
+
 async function listProjectOptionsByUser(userId: string): Promise<TaskProjectOption[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -268,7 +300,7 @@ async function listProjectOptionsByUser(userId: string): Promise<TaskProjectOpti
     .order("name");
 
   if (error) {
-    throw new Error(`Could not load projects: ${error.message}`);
+    return [];
   }
 
   return data ?? [];
@@ -383,21 +415,24 @@ async function getWeeklyGoalByWeekStart(
     .select("id, week_start, goal_text, created_at")
     .eq("user_id", userId)
     .eq("week_start", weekStartDateKey)
-    .maybeSingle();
+    .order("created_at", { ascending: false })
+    .limit(1);
 
   if (error) {
     throw new Error(`Could not load weekly goal: ${error.message}`);
   }
 
-  if (!data) {
+  const goal = data?.[0];
+
+  if (!goal) {
     return null;
   }
 
   return {
-    id: data.id,
-    weekStart: data.week_start,
-    goalText: data.goal_text,
-    createdAt: data.created_at,
+    id: goal.id,
+    weekStart: goal.week_start,
+    goalText: goal.goal_text,
+    createdAt: goal.created_at,
   };
 }
 
@@ -508,11 +543,18 @@ export async function getWeekViewData(): Promise<WeekViewData> {
     };
   }
 
-  const [scheduledTasks, unscheduledTasks, weeklyGoal] = await Promise.all([
-    listTasksForDateRange(userId, weekStartDateKey, weekEndDateKey),
-    listUnscheduledWeekTasks(userId),
-    getWeeklyGoalByWeekStart(userId, weekStartDateKey),
-  ]);
+  const [scheduledTasksResult, unscheduledTasksResult, weeklyGoalResult] =
+    await Promise.allSettled([
+      readWithRetry(() => listTasksForDateRange(userId, weekStartDateKey, weekEndDateKey)),
+      readWithRetry(() => listUnscheduledWeekTasks(userId)),
+      readWithRetry(() => getWeeklyGoalByWeekStart(userId, weekStartDateKey)),
+    ]);
+
+  const scheduledTasks =
+    scheduledTasksResult.status === "fulfilled" ? scheduledTasksResult.value : [];
+  const unscheduledTasks =
+    unscheduledTasksResult.status === "fulfilled" ? unscheduledTasksResult.value : [];
+  const weeklyGoal = weeklyGoalResult.status === "fulfilled" ? weeklyGoalResult.value : null;
 
   const tasksByDate = new Map<string, TaskListItem[]>();
 

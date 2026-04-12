@@ -2,6 +2,8 @@ import { test, expect } from '../fixtures';
 import { openAddTaskModal, uniqueTitle } from '../helpers/app';
 
 test.describe('navigation shell', () => {
+  test.use({ viewport: { width: 1365, height: 900 } });
+
   test('sidebar navigation routes correctly @smoke', async ({ page }) => {
     await page.goto('/dashboard');
 
@@ -45,7 +47,7 @@ test.describe('navigation shell', () => {
     await expect(page.getByTestId('add-task-modal')).toBeHidden();
 
     await openAddTaskModal(page);
-    await page.getByTestId('add-task-modal').locator('xpath=..').click({ position: { x: 4, y: 4 } });
+    await page.getByTestId('add-task-modal').click({ position: { x: 4, y: 4 } });
     await expect(page.getByTestId('add-task-modal')).toBeHidden();
 
     await openAddTaskModal(page);
@@ -55,7 +57,9 @@ test.describe('navigation shell', () => {
 
   test('sign out sends user back to login @smoke', async ({ page }) => {
     await page.goto('/dashboard');
-    await page.getByRole('button', { name: 'Sign out' }).click();
+    const signOutButton = page.getByRole('button', { name: 'Sign out' });
+    await signOutButton.scrollIntoViewIfNeeded();
+    await signOutButton.click();
     await expect(page).toHaveURL(/\/auth\/login$/);
   });
 
@@ -64,7 +68,12 @@ test.describe('navigation shell', () => {
     const password = process.env.E2E_PASSWORD;
     test.skip(!email || !password, 'E2E credentials are required.');
 
-    await page.goto('/auth/login');
+    await page.goto('/dashboard');
+    const signOutButton = page.getByRole('button', { name: 'Sign out' });
+    await signOutButton.scrollIntoViewIfNeeded();
+    await signOutButton.click();
+    await expect(page).toHaveURL(/\/auth\/login$/);
+
     await page.getByLabel('Email').fill(email!);
     await page.getByLabel('Password').fill(password!);
     await page.getByRole('button', { name: 'Sign in' }).click();

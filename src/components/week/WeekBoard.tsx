@@ -11,7 +11,7 @@ import {
   useSensors,
   type DragEndEvent,
 } from "@dnd-kit/core";
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useRef, useState, useTransition } from "react";
 
 import { scheduleTask } from "@/src/actions/tasks";
 import type { TaskListItem, WeekDayBucket, WeekViewData } from "@/src/lib/tasks";
@@ -287,6 +287,7 @@ export default function WeekBoard({ weekData }: WeekBoardProps) {
   const [activeTaskId, setActiveTaskId] = useState<string | null>(null);
   const [inlineError, setInlineError] = useState<string>("");
   const [isPending, startLocalTransition] = useTransition();
+  const latestMoveRequestIdRef = useRef(0);
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
@@ -328,6 +329,8 @@ export default function WeekBoard({ weekData }: WeekBoardProps) {
     const nextState = moveTask(boardState, activeId, sourceId, resolvedTargetId);
     setBoardState(nextState);
     setInlineError("");
+    const requestId = latestMoveRequestIdRef.current + 1;
+    latestMoveRequestIdRef.current = requestId;
 
     startLocalTransition(async () => {
       try {
@@ -338,6 +341,10 @@ export default function WeekBoard({ weekData }: WeekBoardProps) {
           ),
         );
       } catch (error) {
+        if (requestId !== latestMoveRequestIdRef.current) {
+          return;
+        }
+
         setBoardState(previousState);
         setInlineError(
           error instanceof Error

@@ -1,10 +1,11 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useRef } from "react";
 import { Flag } from "lucide-react";
 
 import { upsertWeeklyGoal } from "@/src/actions/weekly-goals";
 import { initialWeeklyGoalFormState } from "@/src/actions/weekly-goals-state";
+import type { WeeklyGoalFormState } from "@/src/actions/weekly-goals-state";
 import type { WeeklyGoalRecord } from "@/src/lib/tasks";
 
 type WeeklyGoalCardProps = Readonly<{
@@ -13,19 +14,109 @@ type WeeklyGoalCardProps = Readonly<{
   weeklyGoal: WeeklyGoalRecord | null;
 }>;
 
+type WeeklyGoalEditorProps = Readonly<{
+  savedGoalText: string;
+  formAction: (payload: FormData) => void;
+  formState: WeeklyGoalFormState;
+  pending: boolean;
+  weekStartDateKey: string;
+}>;
+
+function WeeklyGoalEditor({
+  savedGoalText,
+  formAction,
+  formState,
+  pending,
+  weekStartDateKey,
+}: WeeklyGoalEditorProps) {
+  const formRef = useRef<HTMLFormElement>(null);
+  const hasSavedGoal = savedGoalText.trim().length > 0;
+  const helperText =
+    formState.status === "error"
+      ? formState.message
+      : formState.status === "success"
+        ? formState.message
+        : hasSavedGoal
+          ? "This field edits the single goal record pinned to the active week."
+          : "Keep it short, specific, and measurable enough to steer the week.";
+
+  return (
+    <form ref={formRef} action={formAction} className="mt-5">
+      <input type="hidden" name="weekStart" value={weekStartDateKey} />
+      <label className="block">
+        <span className="text-sm font-medium text-text-primary">
+          Goal for this week
+        </span>
+        <textarea
+          key={`${weekStartDateKey}:${savedGoalText}`}
+          name="goalText"
+          rows={4}
+          defaultValue={savedGoalText}
+          placeholder="Land the main planning interaction without losing the calm of the week view."
+          className="mt-3 w-full resize-none rounded-card border border-border bg-background px-4 py-4 text-sm leading-7 text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent"
+        />
+      </label>
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="min-h-5">
+          <p
+            className={
+              formState.status === "error"
+                ? "text-sm text-danger"
+                : formState.status === "success"
+                  ? "text-sm text-accent"
+                  : "text-xs text-text-muted"
+            }
+          >
+            {helperText}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          {hasSavedGoal ? (
+            <button
+              type="button"
+              onClick={() => {
+                const goalTextField = formRef.current?.elements.namedItem("goalText");
+
+                if (goalTextField instanceof HTMLTextAreaElement) {
+                  goalTextField.value = savedGoalText;
+                }
+              }}
+              className="inline-flex items-center justify-center rounded-pill border border-border px-4 py-2 text-sm text-text-secondary transition-colors hover:bg-surface-elevated hover:text-text-primary"
+            >
+              Reset
+            </button>
+          ) : null}
+          <button
+            type="submit"
+            disabled={pending}
+            className="inline-flex items-center justify-center rounded-pill bg-accent px-4 py-2.5 text-sm font-medium text-background transition-colors hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {pending ? "Saving..." : hasSavedGoal ? "Update goal" : "Save goal"}
+          </button>
+        </div>
+      </div>
+    </form>
+  );
+}
+
 export default function WeeklyGoalCard({
   weekLabel,
   weekStartDateKey,
   weeklyGoal,
 }: WeeklyGoalCardProps) {
+  const initialGoalText = weeklyGoal?.goalText ?? "";
   const [formState, formAction, pending] = useActionState(
     upsertWeeklyGoal,
     {
       ...initialWeeklyGoalFormState,
-      goalText: weeklyGoal?.goalText ?? "",
+      goalText: initialGoalText,
+      savedGoalText: initialGoalText,
     },
   );
-  const [goalText, setGoalText] = useState(weeklyGoal?.goalText ?? "");
+  const savedGoalText =
+    formState.status === "success" ? formState.savedGoalText : initialGoalText;
 
   return (
     <section className="relative overflow-hidden rounded-card border border-border bg-surface px-5 py-5 shadow-[0_24px_60px_rgba(0,0,0,0.22)]">
@@ -50,59 +141,14 @@ export default function WeeklyGoalCard({
           </span>
         </div>
 
-        <form action={formAction} className="mt-5">
-          <input type="hidden" name="weekStart" value={weekStartDateKey} />
-          <label className="block">
-            <span className="text-sm font-medium text-text-primary">
-              Goal for this week
-            </span>
-            <textarea
-              name="goalText"
-              rows={4}
-              value={goalText}
-              onChange={(event) => setGoalText(event.target.value)}
-              placeholder="Land the main planning interaction without losing the calm of the week view."
-              className="mt-3 w-full resize-none rounded-card border border-border bg-background px-4 py-4 text-sm leading-7 text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent"
-            />
-          </label>
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="min-h-5">
-              {formState.status === "error" ? (
-                <p className="text-sm text-danger">{formState.message}</p>
-              ) : formState.status === "success" ? (
-                <p className="text-sm text-accent">{formState.message}</p>
-              ) : weeklyGoal?.goalText ? (
-                <p className="text-xs text-text-muted">
-                  This field edits the single goal record pinned to the active week.
-                </p>
-              ) : (
-                <p className="text-xs text-text-muted">
-                  Keep it short, specific, and measurable enough to steer the week.
-                </p>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              {weeklyGoal?.goalText || goalText ? (
-                <button
-                  type="button"
-                  onClick={() => setGoalText(weeklyGoal?.goalText ?? formState.goalText)}
-                  className="inline-flex items-center justify-center rounded-pill border border-border px-4 py-2 text-sm text-text-secondary transition-colors hover:bg-surface-elevated hover:text-text-primary"
-                >
-                  Reset
-                </button>
-              ) : null}
-              <button
-                type="submit"
-                disabled={pending}
-                className="inline-flex items-center justify-center rounded-pill bg-accent px-4 py-2.5 text-sm font-medium text-background transition-colors hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {pending ? "Saving..." : weeklyGoal?.goalText ? "Update goal" : "Save goal"}
-              </button>
-            </div>
-          </div>
-        </form>
+        <WeeklyGoalEditor
+          key={`${weekStartDateKey}:${savedGoalText}`}
+          savedGoalText={savedGoalText}
+          formAction={formAction}
+          formState={formState}
+          pending={pending}
+          weekStartDateKey={weekStartDateKey}
+        />
       </div>
     </section>
   );

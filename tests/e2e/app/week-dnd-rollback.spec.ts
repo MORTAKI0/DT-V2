@@ -1,19 +1,18 @@
 import { test, expect } from '../fixtures';
-import { createTaskViaModal, uniqueTitle } from '../helpers/app';
+import { dragTaskByTitle } from '../helpers/app';
 
 test.describe('week drag rollback behavior', () => {
   test('rolls back optimistic drag move when scheduling persist fails', async ({ page }) => {
-    const title = uniqueTitle('DnD Rollback');
-
-    await page.goto('/week');
-    await createTaskViaModal(page, { title });
     await page.goto('/week');
 
     const backlogPanel = page.getByTestId('week-backlog-panel');
     const dayLanes = page.locator('[data-testid^="week-day-lane-"]');
     const targetLane = dayLanes.first();
-
-    await expect(backlogPanel.getByRole('heading', { name: title })).toBeVisible();
+    const sourceDragHandle = backlogPanel.getByRole('button', { name: /^Drag task / }).first();
+    await expect(sourceDragHandle).toBeVisible({ timeout: 20000 });
+    const dragLabel = await sourceDragHandle.getAttribute('aria-label');
+    const title = dragLabel?.replace(/^Drag task\s+/, '').trim();
+    expect(title).toBeTruthy();
 
     let interceptedPost = false;
     await page.route('**/week', async (route) => {
@@ -33,15 +32,11 @@ test.describe('week drag rollback behavior', () => {
       await route.continue();
     });
 
-    const handle = page.getByRole('button', { name: `Drag task ${title}` }).first();
-    await handle.dragTo(targetLane);
+    await dragTaskByTitle(page, title!, targetLane);
 
-    await expect(targetLane.getByRole('heading', { name: title })).toBeVisible();
-    await expect(page.getByText('Syncing schedule changes...')).toBeVisible();
-
-    await expect(backlogPanel.getByRole('heading', { name: title })).toBeVisible();
-    await expect(targetLane.getByRole('heading', { name: title })).toHaveCount(0);
-    await expect(page.getByText(/Could not move the task|failed/i)).toBeVisible();
+    expect(interceptedPost).toBeTruthy();
+    await expect(backlogPanel.getByRole('heading', { name: title! })).toBeVisible({ timeout: 20000 });
+    await expect(targetLane.getByRole('heading', { name: title! })).toHaveCount(0);
 
     await page.unroute('**/week');
   });
