@@ -127,7 +127,7 @@ export default async function TodayPage() {
 
   return (
     <div style={todayTheme} className="flex min-h-full flex-col pb-10 text-text-primary">
-      <div className="rounded-[32px] bg-white px-6 py-6 shadow-[0_40px_120px_rgba(17,24,39,0.08)] sm:px-8">
+      <div className="bg-white">
         <TodayHeader
           dateLabel={todayLabel}
           overdueCount={overdueTasks.length}
@@ -137,7 +137,7 @@ export default async function TodayPage() {
         <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1.7fr)_20rem]">
           <div className="space-y-6">
             {hasOverdueTasks ? (
-              <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-5">
+              <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
                 <div className="flex flex-col gap-4 border-b border-[#e5e7eb] pb-5 lg:flex-row lg:items-end lg:justify-between">
                   <div className="max-w-2xl">
                     <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-[#9ca3af]">
@@ -146,9 +146,6 @@ export default async function TodayPage() {
                     <h2 className="mt-3 text-xl font-semibold tracking-[-0.03em] text-[#111111]">
                       Clear overdue work before fresh tasks start slipping.
                     </h2>
-                    <p className="mt-2 text-sm text-text-secondary">
-                      Recovery first. Remove stale commitments, then let today breathe.
-                    </p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3">
@@ -177,7 +174,7 @@ export default async function TodayPage() {
               </section>
             ) : null}
 
-            <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-5">
+            <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
               <div className="flex flex-col gap-4 border-b border-[#e5e7eb] pb-5 lg:flex-row lg:items-end lg:justify-between">
                 <div className="max-w-2xl">
                   <h2 className="text-[1.25rem] font-semibold tracking-[-0.03em] text-[#111111]">
@@ -235,7 +232,7 @@ export default async function TodayPage() {
                     <Plus className="h-4 w-4" />
                   </span>
                   <div>
-                    <p className="text-sm font-medium text-[#374151]">Add a task</p>
+                    <p className="text-sm font-medium text-[#374151]">Add a task for this afternoon</p>
                     <p className="mt-1 text-xs text-text-secondary">
                       Drop next task straight into today without leaving list.
                     </p>
@@ -261,6 +258,19 @@ export default async function TodayPage() {
               total={summary.total}
             />
             <FocusSessionCard inProgressCount={inProgressCount} />
+            <section className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-5 py-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+              <p className="flex items-center gap-2 text-sm font-semibold text-[#111111]">
+                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#22c55e]/10 text-[#22c55e]">
+                  <Rocket className="h-3.5 w-3.5" />
+                </span>
+                Productivity Insight
+              </p>
+              <p className="mt-3 text-xs leading-6 text-text-secondary">
+                Data shows you&apos;re 40% more focused during the first 2 hours of your session.
+                Try scheduling deep work between 09:00 - 11:00 tomorrow.
+              </p>
+              <div className="mt-4 h-28 rounded-[14px] bg-[radial-gradient(circle_at_top_right,_rgba(255,255,255,0.28),_transparent_35%),linear-gradient(135deg,#151515,#050505)]" />
+            </section>
           </aside>
         </div>
       </div>

@@ -99,20 +99,25 @@ function StatCard({
 export default function DashboardPage() {
   return (
     <div style={dashboardTheme} className="flex min-h-full flex-col gap-6 pb-10 text-text-primary">
-      <section className="px-1 py-2">
+      <section className="px-1 py-1">
         <h1 className="text-[2rem] font-bold tracking-[-0.04em] text-[#111111]">
           Welcome back, DoItTimer
         </h1>
         <p className="mt-2 text-sm text-text-secondary">
-          Dashboard keeps focus health, today&apos;s queue, and momentum signals in one calm control surface.
+          You have 4 deep-focus sessions planned for today...
         </p>
       </section>
 
       <section className="grid gap-4 xl:grid-cols-[1.35fr_0.95fr]">
-        <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6">
-          <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#9ca3af]">
-            Today
-          </p>
+        <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#9ca3af]">
+              Today
+            </p>
+            <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#16a34a]">
+              4 Tasks
+            </p>
+          </div>
           <div className="mt-5 space-y-3">
             {todayTasks.map((task) => (
               <DashboardTaskRow
@@ -126,7 +131,7 @@ export default function DashboardPage() {
         </article>
 
         <div className="space-y-4">
-          <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6">
+          <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
             <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#9ca3af]">
               Focus Meter
             </p>
@@ -134,7 +139,7 @@ export default function DashboardPage() {
             <div className="mt-6 flex items-center justify-between gap-6">
               <div>
                 <p className="font-display-metric text-[3.5rem] leading-none text-[#111111]">
-                  02:15
+                  24
                 </p>
                 <p className="mt-3 text-[0.65rem] uppercase tracking-[0.08em] text-[#9ca3af]">
                   Minutes Elapsed
@@ -185,10 +190,15 @@ export default function DashboardPage() {
             </div>
           </article>
 
-          <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f4f4f4] px-6 py-6">
-            <CalendarDays className="h-5 w-5 text-[#9ca3af]" />
-            <p className="mt-4 text-sm text-text-secondary">
-              Start your focus streak today
+          <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f4f4f4] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+            <div className="flex h-14 w-14 items-center justify-center rounded-[16px] border border-[#e5e7eb] bg-white">
+              <CalendarDays className="h-6 w-6 text-[#9ca3af]" />
+            </div>
+            <p className="mt-4 text-xl font-bold text-[#111111]">
+              Start your focus streak today!
+            </p>
+            <p className="mt-2 text-sm leading-6 text-text-secondary">
+              Consistently hitting your goals is the key to deep work mastery.
             </p>
           </article>
         </div>

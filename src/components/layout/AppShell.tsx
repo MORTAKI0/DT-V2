@@ -27,7 +27,7 @@ export default function AppShell({
           <TopBar user={user} activeTimer={activeTimer} />
           <main className="min-h-0 flex-1 pt-20">
             <div className="h-full overflow-y-auto">
-              <div className="mx-auto min-h-full w-full max-w-none px-4 py-6 sm:px-6 lg:px-8">
+              <div className="mx-auto min-h-full w-full max-w-[84rem] px-4 py-8 sm:px-6 lg:px-10">
                 {children}
               </div>
             </div>

@@ -53,34 +53,37 @@ export default async function WeekPage() {
       </section>
 
       <section className="grid gap-4 xl:grid-cols-4">
-        <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6">
+        <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
           <div className="flex items-center justify-between gap-3">
             <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#9ca3af]">Total Focused Hours</p>
             <CalendarRange className="h-5 w-5 text-[#22c55e]" />
           </div>
           <p className="font-display-metric mt-4 text-[2rem] text-[#111111]">{focusedHours}</p>
-          <p className="mt-2 text-xs text-[#22c55e]">+12% vs last week</p>
+          <p className="mt-2 text-[0.75rem] font-medium text-[#22c55e]">+12% vs last week</p>
         </article>
-        <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6">
+        <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
           <div className="flex items-center justify-between gap-3">
             <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#9ca3af]">Tasks Completed</p>
             <Target className="h-5 w-5 text-[#22c55e]" />
           </div>
           <p className="font-display-metric mt-4 text-[2rem] text-[#111111]">{completedTaskCount}</p>
-          <p className="mt-2 text-xs text-text-secondary">{completionRate}% Daily Goal</p>
+          <p className="mt-2 text-[0.75rem] font-medium text-[#22c55e]">{completionRate}% daily goal</p>
         </article>
-        <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6">
+        <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
           <div className="flex items-center justify-between gap-3">
             <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#9ca3af]">Deep Work Streak</p>
             <Zap className="h-5 w-5 text-[#22c55e]" />
           </div>
           <p className="font-display-metric mt-4 text-[2rem] text-[#111111]">{deepWorkStreak} Days</p>
-          <p className="mt-2 text-xs text-text-secondary">{unscheduledTaskCount} backlog waiting</p>
+          <p className="mt-2 text-[0.75rem] font-medium text-[#22c55e]">{unscheduledTaskCount} backlog waiting</p>
         </article>
-        <article className="rounded-[12px] border border-[#bbf7d0] bg-[#f0fdf4] px-6 py-6">
+        <article className="rounded-[12px] border border-[#bbf7d0] bg-[#f0fdf4] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
           <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#16a34a]">Current Velocity</p>
-          <p className="font-display-metric mt-4 text-[2rem] text-[#111111]">{velocity}</p>
-          <p className="mt-2 text-xs text-[#22c55e]">+8% vs last week</p>
+          <div className="mt-4 flex items-end gap-2">
+            <p className="font-display-metric text-[2rem] leading-none text-[#16a34a]">{velocity}</p>
+            <p className="pb-1 text-[0.65rem] uppercase tracking-[0.08em] text-text-secondary">tasks/hr</p>
+          </div>
+          <p className="mt-2 text-[0.75rem] font-medium text-[#22c55e]">+8% vs last week</p>
         </article>
       </section>
 

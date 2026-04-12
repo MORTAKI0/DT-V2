@@ -17,10 +17,10 @@ function StatCard({
 }>) {
   const toneClassName =
     tone === "success"
-      ? "border-border bg-[#f0fdf4] text-[#16a34a]"
+      ? "border-[#e5e7eb] bg-[var(--complete-bg)] text-[var(--complete-text)]"
       : tone === "warning"
-        ? "border-border bg-[#fffbeb] text-[#d97706]"
-        : "border-border bg-[#f9f9f9] text-[#111111]";
+        ? "border-[#e5e7eb] bg-[var(--overdue-bg)] text-[var(--overdue-text)]"
+        : "border-[#e5e7eb] bg-[var(--bg-card)] text-[#111111]";
 
   return (
     <div className={`rounded-[12px] border px-6 py-6 ${toneClassName}`}>
@@ -40,13 +40,10 @@ export default function TodayHeader({
   summary,
 }: TodayHeaderProps) {
   return (
-    <section className="space-y-5">
+    <section className="space-y-6">
       <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
         <div className="max-w-3xl">
-          <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-text-muted">
-            Focused Session
-          </p>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-[2rem] font-bold tracking-[-0.04em] text-text-primary">
               {dateLabel}
             </h1>
@@ -54,35 +51,14 @@ export default function TodayHeader({
               {summary.total} PLANNED
             </span>
             {overdueCount > 0 ? (
-              <span className="rounded-full bg-[#fffbeb] px-2.5 py-1 text-xs font-medium text-[#d97706]">
+              <span className="rounded-full bg-[var(--overdue-bg)] px-2.5 py-1 text-xs font-medium text-[var(--overdue-text)]">
                 {overdueCount} OVERDUE
               </span>
             ) : null}
           </div>
-        </div>
-
-        <div className="min-w-0 rounded-[12px] border border-border bg-white px-5 py-4">
-          <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-text-muted">
-            Daily Goal
+          <p className="mt-2 text-sm text-text-secondary">
+            Your productivity is up {summary.total > 0 ? Math.max(8, summary.percentComplete) : 12}% compared to last Sunday.
           </p>
-          <div className="mt-3 flex items-center justify-between gap-4">
-            <div>
-              <p className="text-3xl font-bold tracking-[-0.04em] text-[#22c55e]">
-                {summary.percentComplete}%
-              </p>
-              <p className="mt-1 text-sm text-text-secondary">
-                {summary.completed} complete, {summary.remaining} remaining
-              </p>
-            </div>
-            <div className="w-28">
-              <div className="h-1.5 overflow-hidden rounded-full bg-[#e5e7eb]">
-                <div
-                  className="h-full rounded-full bg-[#22c55e] transition-[width]"
-                  style={{ width: `${summary.percentComplete}%` }}
-                />
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 

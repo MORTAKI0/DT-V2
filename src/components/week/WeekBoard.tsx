@@ -188,7 +188,7 @@ function WeekDayLane({
       }}
       className={`flex min-h-[40rem] flex-col rounded-[12px] border transition-colors ${
         isOver
-          ? "border-accent/50 bg-accent/[0.12] shadow-none"
+          ? "border-[#22c55e]/50 bg-[#22c55e]/12 shadow-none"
           : isToday
             ? "border-[1.5px] border-[rgba(34,197,94,0.3)] bg-[rgba(34,197,94,0.06)] shadow-none"
             : "border-border bg-[#f9f9f9]"
@@ -218,13 +218,13 @@ function WeekDayLane({
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-border bg-white px-2.5 py-1 text-[11px] text-text-secondary">
+          <span className="rounded-full border border-[#e5e7eb] bg-white px-2.5 py-1 text-[11px] text-text-secondary">
             {day.total} scheduled
           </span>
-          <span className="rounded-full border border-border bg-white px-2.5 py-1 text-[11px] text-text-secondary">
+          <span className="rounded-full border border-[#e5e7eb] bg-white px-2.5 py-1 text-[11px] text-text-secondary">
             {day.completed} done
           </span>
-          <span className="rounded-full border border-border bg-white px-2.5 py-1 text-[11px] text-text-secondary">
+          <span className="rounded-full border border-[#e5e7eb] bg-white px-2.5 py-1 text-[11px] text-text-secondary">
             {day.plannedMinutes > 0 ? `${formatMinutesCompact(day.plannedMinutes)} planned` : "No estimate"}
           </span>
         </div>
@@ -237,7 +237,7 @@ function WeekDayLane({
 
         <div
           className={`mt-auto rounded-[8px] border-[1.5px] border-dashed px-3 py-4 ${
-            isToday ? "border-accent/20 bg-background/60" : "border-border bg-background/50"
+            isToday ? "border-[#22c55e]/20 bg-white/60" : "border-[#e5e7eb] bg-white/70"
           }`}
         >
           <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-text-muted">

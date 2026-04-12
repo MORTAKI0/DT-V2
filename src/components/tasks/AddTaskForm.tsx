@@ -29,7 +29,7 @@ function SubmitButton({
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex items-center justify-center rounded-pill bg-accent px-4 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
+      className="inline-flex items-center justify-center rounded-full bg-[#22c55e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#16a34a] disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? "Saving..." : label}
     </button>
@@ -94,7 +94,7 @@ export default function AddTaskForm({
     >
       <div className="space-y-5">
         <label className="block">
-          <span className="text-sm font-medium text-text-primary">Task title</span>
+          <span className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Task title</span>
           <input
             autoFocus={autoFocusTitle}
             name="title"
@@ -102,37 +102,37 @@ export default function AddTaskForm({
             required
             maxLength={200}
             placeholder={titlePlaceholder}
-            className="mt-2 w-full rounded-control border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent"
+            className="mt-2 w-full rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-[#22c55e]"
           />
         </label>
 
         <div className="grid gap-5 sm:grid-cols-3">
           <label className="block">
-            <span className="text-sm font-medium text-text-primary">Estimate</span>
+            <span className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Estimate</span>
             <input
               name="estimate"
               type="text"
               placeholder="1h 30m"
-              className="mt-2 w-full rounded-control border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent"
+              className="mt-2 w-full rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-[#22c55e]"
             />
           </label>
 
           <label className="block">
-            <span className="text-sm font-medium text-text-primary">Scheduled date</span>
+            <span className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Scheduled date</span>
             <input
               name="scheduledDate"
               type="date"
               defaultValue={defaultScheduledDate}
-              className="mt-2 w-full rounded-control border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none transition-colors focus:border-accent"
+              className="mt-2 w-full rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-text-primary outline-none transition-colors focus:border-[#22c55e]"
             />
           </label>
 
           <label className="block">
-            <span className="text-sm font-medium text-text-primary">Project</span>
+            <span className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Project</span>
             <select
               name="projectId"
               defaultValue=""
-              className="mt-2 w-full rounded-control border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none transition-colors focus:border-accent"
+              className="mt-2 w-full rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-text-primary outline-none transition-colors focus:border-[#22c55e]"
             >
               <option value="">No project</option>
               {availableProjects.map((project) => (

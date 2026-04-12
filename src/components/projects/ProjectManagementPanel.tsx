@@ -13,7 +13,7 @@ type ProjectManagementPanelProps = Readonly<{
 
 function EmptyProjectsState() {
   return (
-    <div className="rounded-[12px] border border-dashed border-border bg-background/50 px-5 py-8">
+    <div className="rounded-[12px] border border-dashed border-[#d1d5db] bg-[#f9f9f9] px-5 py-8">
       <div className="max-w-xl">
         <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-text-muted">
           Empty State
@@ -33,9 +33,9 @@ export default function ProjectManagementPanel({
 
   return (
     <section className="grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(22rem,0.9fr)]">
-      <div className="rounded-[12px] border border-border bg-surface px-7 py-7 shadow-none">
+      <div className="rounded-[12px] border border-[#e5e7eb] bg-white px-7 py-7 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
         <div className="flex items-center gap-4">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#22c55e]/10 text-[#22c55e]">
             <Sparkles className="h-8 w-8" />
           </span>
           <div>
@@ -49,18 +49,18 @@ export default function ProjectManagementPanel({
         </div>
 
         <div className="mt-6 grid gap-3">
-          <div className="rounded-[12px] border border-border bg-[#f9f9f9] px-5 py-4">
+          <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-5 py-4">
             <div className="flex items-center gap-3">
-              <Download className="h-5 w-5 text-accent" />
+              <Download className="h-5 w-5 text-[#22c55e]" />
               <div>
                 <p className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Import from Jira</p>
                 <p className="mt-1 text-sm font-medium text-text-primary">Bring active delivery stream in</p>
               </div>
             </div>
           </div>
-          <div className="rounded-[12px] border border-border bg-[#f9f9f9] px-5 py-4">
+          <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-5 py-4">
             <div className="flex items-center gap-3">
-              <Archive className="h-5 w-5 text-accent" />
+              <Archive className="h-5 w-5 text-[#22c55e]" />
               <div>
                 <p className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Archive Studio</p>
                 <p className="mt-1 text-sm font-medium text-text-primary">Store completed streams cleanly</p>
@@ -70,11 +70,11 @@ export default function ProjectManagementPanel({
         </div>
       </div>
 
-      <div className="min-w-0 rounded-[12px] border border-border bg-surface px-5 py-5 shadow-none">
-        <div className="flex items-end justify-between gap-4 border-b border-border pb-4">
+      <div className="min-w-0 rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-5 py-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+        <div className="flex items-end justify-between gap-4 border-b border-[#e5e7eb] pb-4">
           <div>
             <p className="text-base font-semibold text-text-primary">Active Projects</p>
-            <p className="mt-1 text-[0.8rem] text-accent">View All</p>
+            <p className="mt-1 text-[0.8rem] text-[#22c55e]">View All</p>
           </div>
         </div>
 
@@ -92,7 +92,7 @@ export default function ProjectManagementPanel({
               return (
                 <article
                   key={project.id}
-                  className="rounded-[12px] border border-border bg-white px-5 py-5 shadow-none"
+                  className="rounded-[12px] border border-[#e5e7eb] bg-white px-5 py-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]"
                 >
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div className="min-w-0">
@@ -121,7 +121,7 @@ export default function ProjectManagementPanel({
                           currentId === project.id ? null : project.id,
                         );
                       }}
-                      className="inline-flex items-center justify-center gap-2 rounded-pill border border-border px-4 py-2 text-sm font-semibold text-text-secondary transition-colors hover:bg-background hover:text-text-primary"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-[#e5e7eb] px-4 py-2 text-sm font-semibold text-text-secondary transition-colors hover:bg-[#f9f9f9] hover:text-text-primary"
                     >
                       <PencilLine className="h-4 w-4" />
                       {isEditing ? "Close edit" : "Edit"}
@@ -160,7 +160,7 @@ export default function ProjectManagementPanel({
                   </div>
 
                   {isEditing ? (
-                    <div className="mt-5 border-t border-border pt-5">
+                    <div className="mt-5 border-t border-[#e5e7eb] pt-5">
                       <ProjectEditorForm
                         mode="edit"
                         onSuccess={() => {
@@ -176,7 +176,7 @@ export default function ProjectManagementPanel({
             })
           )}
 
-          <div className="rounded-[12px] border-[1.5px] border-dashed border-[#d1d5db] bg-[#f9f9f9] px-5 py-5 text-center">
+          <div className="rounded-[12px] border-[1.5px] border-dashed border-[#d1d5db] bg-white px-5 py-5 text-center">
             <Plus className="mx-auto h-6 w-6 text-text-muted" />
             <p className="mt-3 text-sm font-medium text-text-secondary">Quick Project Template</p>
             <p className="mt-1 text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Use previous workflow</p>

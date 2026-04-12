@@ -1,24 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --font-app-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-  --font-display-metric: "Impact", "Arial Black", "Copperplate Gothic Bold", sans-serif;
-  --token-background: #0a0a0a;
-  --token-bg: var(--token-background);
-  --token-surface: #111111;
-  --token-surface-elevated: #1a1a1a;
-  --token-border: #1e1e1e;
-  --token-accent: #22c55e;
-  --token-accent-dark: #16a34a;
-  --token-danger: #ef4444;
-  --token-warning: #f59e0b;
-  --token-text-primary: #f5f5f5;
-  --token-text-secondary: #888888;
-  --token-text-muted: #444444;
-  --token-radius-card: 10px;
-  --token-radius-control: 6px;
-  --token-radius-pill: 999px;
+  color-scheme: light;
+  --bg-canvas: #ffffff;
+  --bg-card: #f9f9f9;
+  --bg-card-alt: #f4f4f4;
+  --border-default: 1px solid #e5e7eb;
+  --border-accent: 1.5px solid rgba(34, 197, 94, 0.3);
+  --border-radius-card: 12px;
+  --border-radius-pill: 9999px;
+  --border-radius-input: 10px;
+  --text-primary: #111111;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --accent: #22c55e;
+  --accent-hover: #16a34a;
+  --accent-tint-bg: #f0fdf4;
+  --accent-tint-border: #bbf7d0;
+  --overdue-bg: #fffbeb;
+  --overdue-text: #d97706;
+  --complete-bg: #f0fdf4;
+  --complete-text: #16a34a;
+  --font-base: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Impact", "Arial Black", "Copperplate Gothic Bold", sans-serif;
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.06);
+
+  --token-background: var(--bg-canvas);
+  --token-bg: var(--bg-canvas);
+  --token-surface: var(--bg-card);
+  --token-surface-elevated: var(--bg-card-alt);
+  --token-border: #e5e7eb;
+  --token-accent: var(--accent);
+  --token-accent-dark: var(--accent-hover);
+  --token-danger: #dc2626;
+  --token-warning: var(--overdue-text);
+  --token-text-primary: var(--text-primary);
+  --token-text-secondary: var(--text-secondary);
+  --token-text-muted: var(--text-muted);
+  --token-radius-card: var(--border-radius-card);
+  --token-radius-control: var(--border-radius-input);
+  --token-radius-pill: var(--border-radius-pill);
+
+  --sidebar-bg: #111111;
+  --sidebar-surface: #171717;
+  --sidebar-surface-elevated: #1f1f1f;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-text-primary: #ffffff;
+  --sidebar-text-secondary: #d1d5db;
+  --sidebar-text-muted: #9ca3af;
 }
 
 @theme inline {
@@ -50,17 +79,17 @@ body {
   min-height: 100vh;
   background: var(--token-background);
   color: var(--token-text-primary);
-  font-family: var(--font-app-sans);
+  font-family: var(--font-base);
   font-weight: 700;
 }
 
 :where(p, span, label, input, select, textarea, summary, li, a) {
-  font-family: var(--font-app-sans);
+  font-family: var(--font-base);
   font-weight: 500;
 }
 
 :where(button) {
-  font-family: var(--font-app-sans);
+  font-family: var(--font-base);
   font-weight: 600;
 }
 
@@ -69,12 +98,37 @@ a.inline-flex {
 }
 
 .font-mono {
-  font-family: var(--font-app-sans) !important;
+  font-family: var(--font-base) !important;
   font-weight: 500;
 }
 
 .font-display-metric {
-  font-family: var(--font-display-metric);
+  font-family: var(--font-display);
   font-weight: 900;
   letter-spacing: -0.02em;
+}
+
+.surface-card {
+  background: var(--bg-card);
+  border: var(--border-default);
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-card-alt {
+  background: var(--bg-card-alt);
+  border: var(--border-default);
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.sidebar-theme {
+  --token-background: var(--sidebar-bg);
+  --token-bg: var(--sidebar-bg);
+  --token-surface: var(--sidebar-surface);
+  --token-surface-elevated: var(--sidebar-surface-elevated);
+  --token-border: var(--sidebar-border);
+  --token-text-primary: var(--sidebar-text-primary);
+  --token-text-secondary: var(--sidebar-text-secondary);
+  --token-text-muted: var(--sidebar-text-muted);
 }

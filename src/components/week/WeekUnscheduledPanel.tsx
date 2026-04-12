@@ -46,7 +46,7 @@ export default function WeekUnscheduledPanel({
         }
       }}
       className={`rounded-[12px] border px-5 py-5 shadow-none transition-colors ${
-        isOver ? "border-accent/45 bg-accent/[0.12]" : "border-[#d1d5db] bg-[#f0f0f0]"
+        isOver ? "border-[#22c55e]/45 bg-[#22c55e]/10" : "border-[#d1d5db] bg-[#f0f0f0]"
       }`}
     >
       <div className="sticky top-0 z-10 -mx-5 -mt-5 border-b border-[#d1d5db] bg-[#f0f0f0]/95 px-5 py-4 backdrop-blur-sm">
@@ -61,7 +61,7 @@ export default function WeekUnscheduledPanel({
             <span className="rounded-full bg-[#e5e7eb] px-3 py-1 text-xs text-[#374151]">
               {tasks.length} tasks
             </span>
-            <span className="rounded-full bg-white px-3 py-1 text-xs text-text-secondary">
+            <span className="rounded-full border border-[#e5e7eb] bg-white px-3 py-1 text-xs text-text-secondary">
               {formatMinutesCompact(plannedMinutes) ?? "0m"} planned
             </span>
           </div>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DoItTimer V2 - Projects</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb4a9",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#145126",
+                        "on-tertiary-fixed-variant": "#7f2a21",
+                        "surface-dim": "#dcd9d9",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#96d59d",
+                        "inverse-primary": "#4ae176",
+                        "on-secondary-container": "#346e40",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface-container-high": "#ebe7e7",
+                        "on-primary-container": "#004b1e",
+                        "outline": "#6d7b6c",
+                        "surface-tint": "#006e2f",
+                        "on-background": "#1c1b1b",
+                        "tertiary": "#9e4036",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#4ae176",
+                        "secondary-container": "#afefb4",
+                        "primary": "#006e2f",
+                        "on-tertiary-container": "#76231b",
+                        "on-surface-variant": "#3d4a3d",
+                        "primary-fixed": "#6bff8f",
+                        "background": "#fcf9f8",
+                        "primary-container": "#22c55e",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e5e2e1",
+                        "outline-variant": "#bccbb9",
+                        "on-primary-fixed-variant": "#005321",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdad5",
+                        "surface-container": "#f0edec",
+                        "inverse-surface": "#313030",
+                        "secondary-fixed": "#b2f2b7",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-surface": "#1c1b1b",
+                        "on-tertiary-fixed": "#410001",
+                        "secondary": "#2f6a3c",
+                        "on-secondary-fixed": "#002109",
+                        "surface-container-low": "#f6f3f2",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#ff8b7c",
+                        "on-primary-fixed": "#002109",
+                        "surface": "#fcf9f8",
+                        "surface-bright": "#fcf9f8",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .label-caps {
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+        .label-xs-caps {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#111111] flex flex-col p-6 z-50">
+<div class="mb-10">
+<h1 class="text-xl font-bold text-white tracking-tight">DoItTimer V2</h1>
+<p class="label-caps text-gray-500 mt-1">Pro Workspace</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Dashboard (Inactive) -->
+<a class="text-gray-400 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors hover:bg-[#ffffff1a] rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<!-- Today (Inactive) -->
+<a class="text-gray-400 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors hover:bg-[#ffffff1a] rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-medium">Today</span>
+</a>
+<!-- Week (Inactive) -->
+<a class="text-gray-400 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors hover:bg-[#ffffff1a] rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="date_range">date_range</span>
+<span class="font-medium">Week</span>
+</a>
+<!-- Projects (Active State Logic) -->
+<a class="bg-[#22c55e] text-white rounded-full px-4 py-2 flex items-center gap-3 active:scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span class="font-medium">Projects</span>
+</a>
+</nav>
+<button class="mt-4 bg-[#22c55e] text-white rounded-full py-3 px-6 font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-[20px]">add</span>
+            New task
+        </button>
+<div class="mt-auto space-y-2 pt-6">
+<a class="text-gray-400 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+<a class="text-gray-400 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-medium">Help</span>
+</a>
+<div class="flex items-center gap-3 px-4 py-4 mt-2 border-t border-white/10">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs">
+                    JD
+                </div>
+<div class="overflow-hidden">
+<p class="text-white text-sm font-medium truncate">Julian Dash</p>
+<p class="label-xs-caps text-gray-500">Premium Plan</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 h-16 bg-surface dark:bg-zinc-950 flex justify-between items-center px-8 w-[calc(100%-16rem)] z-40 border-b border-[#bccbb91a]">
+<div class="flex items-center gap-2">
+<span class="label-xs-caps text-on-surface-variant">WORKSPACE</span>
+<span class="text-outline-variant">/</span>
+<span class="label-xs-caps text-on-surface font-bold">PROJECTS</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 bg-primary/10 px-3 py-1.5 rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-primary font-bold text-sm tabular-nums">00:24:59</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a creative lead with neutral studio lighting and clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZcsm965kQEvdufomlu4xBa2PvfmaqG-JwQdlcS-jAqDGKdebOujxzIOOKcjh2kAFQztaXFDujU6lcqeaw8xxn_tERJP-NJMVbZHwQYSyPgjiWrm3sXCQCzJnTRo1RCerZyHKpQ9x-HxIbVbHHMHBshDpwwXKPRVx89BdPoE2mkCfenfQ_zHfbdVhGDxiBLsrJ6z7sfka44sOvg7owrwvqef-GnL5g1k24Uw-W6rdcdHHyYRlEpBz6hzQDSVeOEuw4_W0TafZmlB0"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-10 bg-white min-h-[calc(100vh-4rem)]">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-10">
+<div>
+<h2 class="text-4xl font-bold tracking-tight text-on-surface">Projects</h2>
+<p class="text-on-surface-variant mt-2 text-lg">Manage your creative and operational streams</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 rounded-full border border-outline-variant text-on-surface font-semibold text-sm hover:bg-surface-container-low transition-colors">
+                    Export Report
+                </button>
+<button class="px-5 py-2.5 rounded-full bg-primary-container text-white font-bold text-sm flex items-center gap-2 hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                    Quick Analysis
+                </button>
+</div>
+</div>
+<!-- Stat Row -->
+<div class="grid grid-cols-4 gap-6 mb-12">
+<div class="bg-[#f9f9f9] p-6 rounded-2xl">
+<p class="label-xs-caps text-on-surface-variant mb-2">Backlog</p>
+<p class="text-3xl font-extrabold text-on-surface">128</p>
+</div>
+<div class="bg-[#f9f9f9] p-6 rounded-2xl">
+<p class="label-xs-caps text-on-surface-variant mb-2">Project Tasks</p>
+<p class="text-3xl font-extrabold text-on-surface">42</p>
+</div>
+<div class="bg-[#f9f9f9] p-6 rounded-2xl">
+<p class="label-xs-caps text-on-surface-variant mb-2">Managed Projects</p>
+<p class="text-3xl font-extrabold text-on-surface">08</p>
+</div>
+<div class="bg-[#f9f9f9] p-6 rounded-2xl">
+<p class="label-xs-caps text-on-surface-variant mb-2">Planned Time</p>
+<p class="text-3xl font-extrabold text-on-surface">164h</p>
+</div>
+</div>
+<!-- Two Column Layout -->
+<div class="grid grid-cols-12 gap-10">
+<!-- Left Column: Project Studio -->
+<div class="col-span-5 space-y-8">
+<section class="bg-surface-container-low/50 p-8 rounded-3xl">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="rocket_launch" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div>
+<h3 class="text-xl font-bold">Project Studio</h3>
+<p class="text-sm text-on-surface-variant">Configure new operational stream</p>
+</div>
+</div>
+<form class="space-y-5">
+<div class="space-y-1.5">
+<label class="label-xs-caps text-on-surface-variant ml-1">Stream Name</label>
+<input class="w-full px-4 py-3 rounded-[10px] border border-[#e5e7eb] focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none text-sm" placeholder="e.g. Q4 Brand Evolution" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="label-xs-caps text-on-surface-variant ml-1">Category</label>
+<select class="w-full px-4 py-3 rounded-[10px] border border-[#e5e7eb] focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none text-sm bg-white">
+<option>Creative Design</option>
+<option>Internal Operations</option>
+<option>Marketing Campaign</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="label-xs-caps text-on-surface-variant ml-1">Priority</label>
+<div class="flex gap-2">
+<button class="flex-1 py-2 text-xs font-bold border border-outline-variant rounded-[10px] hover:bg-white" type="button">LOW</button>
+<button class="flex-1 py-2 text-xs font-bold border-2 border-primary text-primary bg-primary/5 rounded-[10px]" type="button">HIGH</button>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="label-xs-caps text-on-surface-variant ml-1">Deadline</label>
+<input class="w-full px-4 py-2.5 rounded-[10px] border border-[#e5e7eb] text-sm" type="date"/>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-white font-bold rounded-[12px] mt-4 hover:opacity-95 active:scale-[0.98] transition-all shadow-lg shadow-primary/10">
+                            Initialize Project
+                        </button>
+</form>
+</section>
+<!-- Utility Cards -->
+<div class="grid grid-cols-1 gap-4">
+<div class="group cursor-pointer p-5 bg-white border border-outline-variant/30 rounded-2xl flex items-center gap-4 hover:bg-surface-container-low transition-all">
+<div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined" data-icon="input">input</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">Import from Jira</h4>
+<p class="text-xs text-on-surface-variant">Sync existing tickets and sprints</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-on-surface-variant group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="group cursor-pointer p-5 bg-white border border-outline-variant/30 rounded-2xl flex items-center gap-4 hover:bg-surface-container-low transition-all">
+<div class="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined" data-icon="archive">archive</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">Archive Studio</h4>
+<p class="text-xs text-on-surface-variant">View completed or dormant streams</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-on-surface-variant group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Active Projects -->
+<div class="col-span-7 space-y-6">
+<div class="flex justify-between items-center mb-2">
+<h3 class="label-xs-caps text-on-surface font-bold">Active Projects (4)</h3>
+<button class="text-primary text-xs font-bold hover:underline">View All</button>
+</div>
+<!-- Project Card 1 -->
+<div class="p-6 bg-white border border-outline-variant/40 rounded-2xl hover:shadow-xl hover:shadow-black/5 transition-all group">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
+<h4 class="text-lg font-bold">Mobile App V3 Launch</h4>
+</div>
+<span class="label-xs-caps px-3 py-1 bg-surface-container text-on-surface-variant rounded-full">Q4 Target</span>
+</div>
+<div class="grid grid-cols-4 gap-4 mb-6">
+<div>
+<p class="label-xs-caps text-on-surface-variant mb-1">Total</p>
+<p class="font-bold">124</p>
+</div>
+<div>
+<p class="label-xs-caps text-on-surface-variant mb-1">Sched</p>
+<p class="font-bold">12</p>
+</div>
+<div>
+<p class="label-xs-caps text-on-surface-variant mb-1">Backlog</p>
+<p class="font-bold">88</p>
+</div>
+<div>
+<p class="label-xs-caps text-on-surface-variant mb-1">Plann</p>
+<p class="font-bold">24</p>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<p class="text-xs font-bold text-primary">68% Complete</p>
+<p class="label-xs-caps text-on-surface-variant">Due in 14d</p>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[68%]"></div>
+</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="p-6 bg-white border border-outline-variant/40 rounded-2xl hover:shadow-xl hover:shadow-black/5 transition-all">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]"></span>
+<h4 class="text-lg font-bold">Client Portal Redesign</h4>
+</div>
+<span class="label-xs-caps px-3 py-1 bg-surface-container text-on-surface-variant rounded-full">In Review</span>
+</div>
+<div class="grid grid-cols-4 gap-4 mb-6">
+<div>
+<p class="label-xs-caps text-on-surface-variant mb-1">Total</p>
+<p class="font-bold">56</p>
+</div>
+<div>
+<p class="label-xs-caps text-on-surface-variant mb-1">Sched</p>
+<p class="font-bold">04</p>
+</div>
+<div>
+<p class="label-xs-caps text-on-surface-variant mb-1">Backlog</p>
+<p class="font-bold">42</p>
+</div>
+<div>
+<p class="label-xs-caps text-on-surface-variant mb-1">Plann</p>
+<p class="font-bold">10</p>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<p class="text-xs font-bold text-primary">92% Complete</p>
+<p class="label-xs-caps text-on-surface-variant">Due in 2d</p>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[92%]"></div>
+</div>
+</div>
+</div>
+<!-- Quick Template Row -->
+<button class="w-full p-4 border-2 border-dashed border-outline-variant/40 rounded-2xl flex items-center justify-center gap-3 text-on-surface-variant hover:border-primary/40 hover:bg-primary/5 transition-all group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="add_circle">add_circle</span>
+<span class="font-bold text-sm">Quick Project Template</span>
+</button>
+<!-- Workspace Health -->
+<div class="bg-[#f9f9f9] p-8 rounded-3xl mt-10">
+<div class="flex justify-between items-start mb-6">
+<h4 class="label-xs-caps text-on-surface font-bold">Workspace Health</h4>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="trending_up">trending_up</span>
+</div>
+<div class="flex items-end gap-10">
+<div>
+<p class="text-5xl font-extrabold text-on-surface">94%</p>
+<p class="label-xs-caps text-on-surface-variant mt-2">Focus Rate</p>
+</div>
+<div>
+<p class="text-5xl font-extrabold text-on-surface">2.4d</p>
+<p class="label-xs-caps text-on-surface-variant mt-2">Avg Cycle</p>
+</div>
+<div class="ml-auto">
+<div class="flex -space-x-3">
+<img class="w-10 h-10 rounded-full border-2 border-[#f9f9f9]" data-alt="close-up of a smiling young woman professional in a bright office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUnxK101w4Mz9ExSVMkaEbIGKACBgWjQnNZDUA9P3QcjvS_F03o1oGAnmku0IGPJw62ZIaq9iDPwSg3hFWKHfD9z6v0Baev6rB5g060Fijb2_HjT4ct-f_Ad9C8k43xM5ng9zMRe70k81ItsGXWZ6mj5dHhPmnvw4gF6NUdrDcWNOiJNUAhKIjO95U9ATt2g42ib1365DpqT4Ux2HpqGiXYdLFW3KPfKQQh6JMk5N0_nOho6zTchhV79Jrhnjw3qq-APFlP_J568I"/>
+<img class="w-10 h-10 rounded-full border-2 border-[#f9f9f9]" data-alt="portrait of a focused male designer with creative lighting and modern workspace background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF4PfL-_gt9dkdSg0gyK4OGp9lAjy8NbutKXmWqjIpymReqBA1KGCgIs2Fcn5_LILlDvQJMAWEPhTDEbDRZUXrydPvT5GRYqontVdWbFLNdUpLNAer263pmduW7ydDv0bML-xquYLCA45UroxW6m6kZJ4r0APJd0PE-CunbwUsYptLb8u2rJLo065FBl2YliGapF3u6D9PgjhKKFhwMkaTagGXiL-hkCF15aAEhZgD13vZQZsFpKPudKxjDLH4JPf8lXd4O6kvhXs"/>
+<img class="w-10 h-10 rounded-full border-2 border-[#f9f9f9]" data-alt="professional woman executive looking confident in a corporate environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtDH6Bk2mHzkEoLkR9Pd5ctCcChjZnqJAbEUpkv_5ChC8KgTXPYEDxB0O0_SfM5m1H6c-6yxjqWoFyumioLrj11NgxJB0bjyuNNe4gBYUNXWco69oPlv9kHekk_cFKu9kuQFow_m-J1EBkd6kkBqw5rmlugI5eOzsdysyEmAp-kGPzLf4U5oqw8LiIckabFlT9JmhAdP6a49PaDT4133t1wgEOn9IkzIoJpayywlnohmo0VT5hCXzO6SrjZLGUl54zJMQodzPjEcg"/>
+<div class="w-10 h-10 rounded-full border-2 border-[#f9f9f9] bg-surface-container flex items-center justify-center text-[10px] font-bold">+5</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

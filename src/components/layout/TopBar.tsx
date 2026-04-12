@@ -2,25 +2,6 @@
 
 import { useEffect, useState } from "react";
 import type { AppShellUser } from "./Sidebar";
-import { usePathname } from "next/navigation";
-
-const titleByRoute: Record<string, string> = {
-  "/dashboard": "Dashboard",
-  "/today": "Today",
-  "/week": "Week",
-  "/projects": "Projects",
-  "/tasks/new": "New Task",
-};
-
-function getRouteTitle(pathname: string) {
-  for (const [route, title] of Object.entries(titleByRoute)) {
-    if (pathname === route || pathname.startsWith(`${route}/`)) {
-      return title;
-    }
-  }
-
-  return "Workspace";
-}
 
 export type TopBarActiveTimer = {
   taskTitle: string;
@@ -70,15 +51,15 @@ function TimerStatus({ activeTimer }: Readonly<{ activeTimer: TopBarActiveTimer 
   if (!activeTimer) {
     return (
       <div
-        className="flex min-w-[14rem] items-center gap-3 rounded-full border border-border bg-surface px-4 py-2.5 shadow-none"
+        className="flex min-w-[14rem] items-center gap-3 rounded-full border border-[#e5e7eb] bg-[#f9f9f9] px-4 py-2.5"
         title="Global timer status"
       >
-        <span className="h-2.5 w-2.5 rounded-full bg-text-muted" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#9ca3af]" />
         <div className="min-w-0">
-          <p className="text-[0.65rem] font-mono uppercase tracking-[0.08em] text-text-muted">
+          <p className="text-[0.65rem] font-mono uppercase tracking-[0.08em] text-[#9ca3af]">
             Global Timer
           </p>
-          <p className="mt-1 text-sm text-text-secondary">
+          <p className="mt-1 text-sm text-[#6b7280]">
             No timer running
           </p>
         </div>
@@ -113,23 +94,13 @@ function TimerStatus({ activeTimer }: Readonly<{ activeTimer: TopBarActiveTimer 
 }
 
 export default function TopBar({ user, activeTimer }: TopBarProps) {
-  const pathname = usePathname();
-  const title = getRouteTitle(pathname);
-  const isDashboard = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
-
   return (
-    <header className="fixed top-0 right-0 left-0 z-20 border-b border-border bg-background/96 backdrop-blur-xl lg:left-80">
-      <div className="mx-auto flex h-20 w-full max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="fixed top-0 right-0 left-0 z-20 border-b border-[#e5e7eb] bg-white lg:left-80">
+      <div className="mx-auto flex h-20 w-full max-w-[84rem] items-center gap-4 px-4 sm:px-6 lg:px-10">
         <div className="min-w-0 flex-1">
-          <p className="text-[0.65rem] font-mono uppercase tracking-[0.08em] text-text-muted">
-            Current Screen
+          <p className="text-[0.65rem] font-mono uppercase tracking-[0.08em] text-[#9ca3af]">
+            Active Session
           </p>
-          <h1 className="mt-2 truncate text-2xl font-semibold tracking-tight text-text-primary">
-            {title}
-          </h1>
-          <span
-            className={`mt-2 block h-0.5 rounded-full bg-accent transition-all ${isDashboard ? "w-24" : "w-0"}`}
-          />
         </div>
 
         <div className="hidden flex-1 justify-center lg:flex">
@@ -140,15 +111,30 @@ export default function TopBar({ user, activeTimer }: TopBarProps) {
           <div className="lg:hidden">
             <TimerStatus activeTimer={activeTimer} />
           </div>
-          <div className="flex items-center gap-3 rounded-pill border border-border bg-surface px-2 py-2 shadow-[0_18px_40px_rgba(0,0,0,0.16)]">
-            <div className="flex h-11 w-11 items-center justify-center rounded-pill bg-accent font-mono text-sm font-medium text-background">
+          <div className="hidden items-center gap-4 text-[#6b7280] md:flex">
+            <button type="button" aria-label="Search" className="transition-colors hover:text-[#111111]">
+              <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current stroke-2">
+                <circle cx="11" cy="11" r="6" />
+                <path d="m20 20-4.2-4.2" />
+              </svg>
+            </button>
+            <button type="button" aria-label="Notifications" className="relative transition-colors hover:text-[#111111]">
+              <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current stroke-2">
+                <path d="M15 17h5l-1.4-1.4a2 2 0 0 1-.6-1.4V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5" />
+                <path d="M10 17a2 2 0 0 0 4 0" />
+              </svg>
+              <span className="absolute top-0 right-0 h-2 w-2 rounded-full bg-[#22c55e]" />
+            </button>
+          </div>
+          <div className="flex items-center gap-3 rounded-full border border-[#e5e7eb] bg-[#f9f9f9] px-2 py-2">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#22c55e] font-mono text-sm font-medium text-white">
               {user.initials}
             </div>
             <div className="hidden min-w-0 pr-2 sm:block">
-              <p className="truncate text-sm font-medium text-text-primary">
+              <p className="truncate text-sm font-medium text-[#111111]">
                 {user.displayName}
               </p>
-              <p className="truncate text-xs text-text-secondary">
+              <p className="truncate text-xs text-[#6b7280]">
                 {user.email ?? "Signed in"}
               </p>
             </div>

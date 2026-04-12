@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DoItTimer V2 - Premium Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-container": "#346e40",
+                        "secondary-fixed-dim": "#96d59d",
+                        "inverse-primary": "#4ae176",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-fixed-variant": "#7f2a21",
+                        "on-secondary-fixed-variant": "#145126",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb4a9",
+                        "primary": "#006e2f",
+                        "on-tertiary-container": "#76231b",
+                        "secondary-container": "#afefb4",
+                        "tertiary": "#9e4036",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#4ae176",
+                        "surface-tint": "#006e2f",
+                        "on-background": "#1c1b1b",
+                        "outline": "#6d7b6c",
+                        "on-primary-container": "#004b1e",
+                        "surface-container-high": "#ebe7e7",
+                        "inverse-on-surface": "#f3f0ef",
+                        "secondary-fixed": "#b2f2b7",
+                        "inverse-surface": "#313030",
+                        "tertiary-fixed": "#ffdad5",
+                        "surface-container": "#f0edec",
+                        "surface-variant": "#e5e2e1",
+                        "outline-variant": "#bccbb9",
+                        "on-primary-fixed-variant": "#005321",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#22c55e",
+                        "on-error-container": "#93000a",
+                        "background": "#fcf9f8",
+                        "primary-fixed": "#6bff8f",
+                        "on-surface-variant": "#3d4a3d",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#fcf9f8",
+                        "surface": "#fcf9f8",
+                        "on-primary-fixed": "#002109",
+                        "tertiary-container": "#ff8b7c",
+                        "surface-container-low": "#f6f3f2",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#002109",
+                        "secondary": "#2f6a3c",
+                        "on-tertiary-fixed": "#410001",
+                        "on-surface": "#1c1b1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .text-utility {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-[#fcf9f8] text-[#1c1b1b]">
+<!-- SideNavBar Anchor -->
+<aside class="bg-[#111111] h-screen w-64 fixed left-0 top-0 flex flex-col p-6 z-50">
+<div class="mb-10">
+<h1 class="text-xl font-bold text-white tracking-tight">DoItTimer V2</h1>
+<p class="text-utility text-gray-500 mt-1">Pro Workspace</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="bg-[#22c55e] text-white rounded-full px-4 py-2 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="text-gray-400 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors hover:bg-[#ffffff1a] rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-medium text-sm">Today</span>
+</a>
+<a class="text-gray-400 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors hover:bg-[#ffffff1a] rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="date_range">date_range</span>
+<span class="font-medium text-sm">Week</span>
+</a>
+<a class="text-gray-400 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors hover:bg-[#ffffff1a] rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span class="font-medium text-sm">Projects</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 space-y-1">
+<button class="w-full bg-[#22c55e] text-white py-2.5 rounded-full text-sm font-semibold mb-6 flex items-center justify-center gap-2 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+                New task
+            </button>
+<a class="text-gray-400 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors hover:bg-[#ffffff1a] rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+<a class="text-gray-400 hover:text-white px-4 py-2 flex items-center gap-3 transition-colors hover:bg-[#ffffff1a] rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-medium text-sm">Help</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="ml-64 min-h-screen bg-white">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center px-8 h-16 w-full bg-white border-b border-[#bccbb91a]">
+<div class="flex items-center gap-4">
+<span class="text-utility text-on-surface-variant">Active Session</span>
+<div class="bg-[#f0fdf4] border border-[#bbf7d0] text-[#16a34a] px-4 py-1.5 rounded-full text-sm font-semibold flex items-center gap-2">
+<span class="w-2 h-2 bg-[#16a34a] rounded-full animate-pulse"></span>
+                    00:24:59
+                </div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full border-2 border-white"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Professional portrait of a young professional with clean lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwZRYGxUqizwpp2Vmu3nStcdSTp4V9e1oS3pdG844u24aNYwN_jegkn5cvLsZ47_KxXHyLAKQWaU0nlaeavJZvhxgEymfjupMWB3vZPVxlGDepQdwoxeQZ9s8B7m2w1zv69LuDZWLHr6XYtLOp8k38pUUdTl2WXmA_u4EUXP7VlgVjehRB1ofPcj9Pcmv0QsxRdmjjV3RP8vcE_ZZp2Yw2_qSK9FsliYIm5c_zsGEp9V1azlPZxjb3Hpgt4-GKW4hfjxKrbvlyoQw"/>
+</div>
+</div>
+</header>
+<!-- Canvas Body -->
+<div class="p-10 max-w-7xl mx-auto">
+<!-- Greeting Section -->
+<section class="mb-12">
+<h2 class="text-[2rem] font-extrabold text-[#111111] tracking-tight">Welcome back, Jordan</h2>
+<p class="text-[#6b7280] text-lg mt-1">You have 4 deep-focus sessions planned for today...</p>
+</section>
+<!-- Bento Layout Grid -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Panel - TODAY Card (4 cols) -->
+<div class="col-span-12 lg:col-span-4 bg-[#f9f9f9] border border-[#e5e7eb] rounded-[12px] p-6">
+<div class="flex justify-between items-center mb-6">
+<span class="text-utility text-gray-500">TODAY</span>
+<span class="text-utility text-primary">4 Tasks</span>
+</div>
+<div class="space-y-3">
+<!-- Task Row: Active -->
+<div class="bg-white border border-[#e5e7eb] rounded-[8px] p-4 flex flex-col gap-3 shadow-sm">
+<div class="flex justify-between items-start">
+<span class="font-semibold text-sm">Review Design Specs</span>
+<div class="bg-[#f0fdf4] border border-[#bbf7d0] text-[#16a34a] px-2 py-0.5 rounded-full text-[0.65rem] font-bold tracking-wide uppercase">
+                                    ACTIVE
+                                </div>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-[#f1f5f9] text-[#64748b] px-2 py-1 rounded-[4px] text-[0.65rem] font-medium uppercase tracking-wider">09:30 AM</span>
+<span class="text-[#94a3b8] text-xs">Project: Horizon</span>
+</div>
+</div>
+<!-- Task Row: Pending -->
+<div class="bg-white border border-[#e5e7eb] rounded-[8px] p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<span class="font-medium text-sm">Database Migration</span>
+<span class="bg-[#f1f5f9] text-[#64748b] px-2 py-1 rounded-[4px] text-[0.65rem] font-medium uppercase tracking-wider">11:00 AM</span>
+</div>
+</div>
+<!-- Task Row: Completed -->
+<div class="bg-white border border-[#e5e7eb] rounded-[8px] p-4 flex items-center gap-3 opacity-60">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-medium text-sm line-through text-gray-400">Team Standup</span>
+</div>
+<!-- Task Row: Pending 2 -->
+<div class="bg-white border border-[#e5e7eb] rounded-[8px] p-4 flex justify-between items-center">
+<span class="font-medium text-sm">Email Inbox Sweep</span>
+<span class="bg-[#f1f5f9] text-[#64748b] px-2 py-1 rounded-[4px] text-[0.65rem] font-medium uppercase tracking-wider">04:30 PM</span>
+</div>
+</div>
+</div>
+<!-- Middle Column Group (8 cols) -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Middle Panel - FOCUS STREAK Card -->
+<div class="bg-[#f4f4f4] border border-[#e5e7eb] rounded-[12px] p-8 flex flex-col justify-center items-center text-center">
+<div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-[#e5e7eb]">
+<span class="material-symbols-outlined text-[#6b7280] text-3xl" data-icon="calendar_month">calendar_month</span>
+</div>
+<h3 class="text-xl font-bold text-[#1c1b1b] mb-2">Start your focus streak today!</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed max-w-[240px]">
+                            Consistently hitting your goals is the key to deep work mastery.
+                        </p>
+<button class="mt-8 text-primary font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all">
+                            View calendar
+                            <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Right Panel - FOCUS METER Card -->
+<div class="bg-[#f4f4f4] border border-[#e5e7eb] rounded-[12px] p-8 flex flex-col">
+<div class="flex-1 flex flex-col items-center justify-center relative py-4">
+<!-- Circular Progress Ring (SVG) -->
+<svg class="w-40 h-40 transform -rotate-90">
+<circle cx="80" cy="80" fill="transparent" r="70" stroke="#e5e7eb" stroke-width="8"></circle>
+<circle cx="80" cy="80" fill="transparent" r="70" stroke="#22c55e" stroke-dasharray="440" stroke-dashoffset="110" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center pt-2">
+<span class="text-[3.5rem] font-extrabold text-[#111111] leading-none">24</span>
+<span class="text-utility text-gray-500 mt-1">MINUTES ELAPSED</span>
+</div>
+</div>
+<!-- Stats Footer -->
+<div class="mt-6 pt-6 border-t border-[#e5e7eb] grid grid-cols-2">
+<div class="text-center border-r border-[#e5e7eb]">
+<span class="text-utility text-gray-500 block mb-1">STREAK</span>
+<span class="text-xl font-bold">5 Days</span>
+</div>
+<div class="text-center">
+<span class="text-utility text-gray-500 block mb-1">TOTAL</span>
+<span class="text-xl font-bold">14.2h</span>
+</div>
+</div>
+</div>
+<!-- Bottom Row - Stat Cards (Row-wide) -->
+<div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-6">
+<!-- Stat Card 1 -->
+<div class="bg-[#f4f4f4] border border-[#e5e7eb] rounded-[12px] p-6 hover:bg-white transition-colors">
+<div class="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+</div>
+<span class="text-utility text-gray-500 block mb-2">FOCUS SCORE</span>
+<span class="text-3xl font-extrabold text-[#111111]">88%</span>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-[#f4f4f4] border border-[#e5e7eb] rounded-[12px] p-6 hover:bg-white transition-colors">
+<div class="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="task_alt">task_alt</span>
+</div>
+<span class="text-utility text-gray-500 block mb-2">TASKS FINISHED</span>
+<span class="text-3xl font-extrabold text-[#111111]">12</span>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-[#f4f4f4] border border-[#e5e7eb] rounded-[12px] p-6 hover:bg-white transition-colors">
+<div class="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="timer">timer</span>
+</div>
+<span class="text-utility text-gray-500 block mb-2">AVERAGE SESSION</span>
+<span class="text-3xl font-extrabold text-[#111111]">4.2h</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Focus Activity Graph (Asymmetric Addition) -->
+<section class="mt-12">
+<div class="flex justify-between items-end mb-6">
+<div>
+<span class="text-utility text-gray-500">Long-term Performance</span>
+<h3 class="text-2xl font-bold text-[#111111]">Productivity Velocity</h3>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-1.5 bg-white border border-[#e5e7eb] rounded-full text-xs font-semibold">WEEK</button>
+<button class="px-4 py-1.5 bg-[#111111] text-white rounded-full text-xs font-semibold">MONTH</button>
+</div>
+</div>
+<div class="bg-[#f9f9f9] border border-[#e5e7eb] rounded-[24px] h-[300px] w-full p-8 flex items-end justify-between gap-4">
+<div class="w-full bg-primary/20 rounded-t-lg relative" style="height: 40%;">
+<div class="absolute inset-0 bg-primary/30 rounded-t-lg transition-all hover:bg-primary/50"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-lg relative" style="height: 65%;">
+<div class="absolute inset-0 bg-primary/30 rounded-t-lg transition-all hover:bg-primary/50"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-lg relative" style="height: 50%;">
+<div class="absolute inset-0 bg-primary/30 rounded-t-lg transition-all hover:bg-primary/50"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-lg relative" style="height: 85%;">
+<div class="absolute inset-0 bg-primary rounded-t-lg transition-all hover:opacity-90"></div>
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-[#111111] text-white text-[0.65rem] py-1 px-2 rounded font-bold">TODAY</div>
+</div>
+<div class="w-full bg-[#f1f5f9] rounded-t-lg" style="height: 30%;"></div>
+<div class="w-full bg-[#f1f5f9] rounded-t-lg" style="height: 45%;"></div>
+<div class="w-full bg-[#f1f5f9] rounded-t-lg" style="height: 25%;"></div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

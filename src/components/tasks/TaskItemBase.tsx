@@ -37,7 +37,7 @@ function TaskMeta({
   children: React.ReactNode;
 }>) {
   return (
-    <span className="rounded-pill border border-border bg-background px-3 py-1 text-xs text-text-secondary">
+    <span className="rounded-full border border-[#e5e7eb] bg-[#f9f9f9] px-3 py-1 text-xs text-text-secondary">
       {children}
     </span>
   );
@@ -466,9 +466,13 @@ export default function TaskItemBase({
     <article
       className={
         `${isCompact
-          ? "rounded-card border border-border bg-surface px-3 py-3 shadow-[0_16px_32px_rgba(0,0,0,0.2)]"
-          : `rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-4 shadow-none ${
-              isInProgress ? "border-l-[3px] border-l-[#22c55e] bg-[rgba(34,197,94,0.04)] pl-[13px]" : ""
+          ? "rounded-[8px] border border-[#e5e7eb] bg-white px-4 py-3 shadow-[0_1px_4px_rgba(0,0,0,0.06)]"
+          : `rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-4 shadow-[0_1px_4px_rgba(0,0,0,0.04)] ${
+              isInProgress
+                ? "border-l-[3px] border-l-[#22c55e] bg-[rgba(34,197,94,0.04)] pl-[13px]"
+                : overdueLabel
+                  ? "border-l-[3px] border-l-[#d97706] bg-[rgba(217,119,6,0.03)] pl-[13px]"
+                  : ""
             }`} ${
           isDragging ? "opacity-70 ring-1 ring-accent/30" : ""
         } ${className ?? ""}`
@@ -489,14 +493,14 @@ export default function TaskItemBase({
 
             <div className="flex flex-wrap items-center justify-end gap-2">
               {overdueLabel ? (
-                <span className="shrink-0 rounded-full border border-[#fcd34d] bg-[#fffbeb] px-2.5 py-1 text-[0.65rem] font-medium uppercase tracking-[0.08em] text-[#d97706]">
+                <span className="shrink-0 rounded-full border border-[#d97706] bg-[#fffbeb] px-2.5 py-1 text-[0.65rem] font-medium uppercase tracking-[0.08em] text-[#d97706]">
                   Overdue
                 </span>
               ) : null}
               <span
                 className={
                   isCompact
-                    ? `rounded-pill border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.18em] ${getTaskStatusTone(task.status)}`
+                    ? `rounded-full border px-3 py-1 text-[11px] font-mono uppercase tracking-[0.18em] ${getTaskStatusTone(task.status)}`
                     : `rounded-full border px-2.5 py-1 text-[0.7rem] font-medium uppercase tracking-[0.08em] ${comfortableStatusClassName}`
                 }
               >
@@ -508,8 +512,12 @@ export default function TaskItemBase({
           <h3
             className={
               isCompact
-                ? "mt-3 text-sm font-medium leading-6 text-text-primary [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden break-words"
-                : "mt-3 text-[0.9375rem] font-medium leading-6 text-[#111111] break-words"
+                ? `mt-3 text-sm font-medium leading-6 [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden break-words ${
+                    isDone ? "text-text-muted line-through" : "text-text-primary"
+                  }`
+                : `mt-3 text-[0.9375rem] font-medium leading-6 break-words ${
+                    isDone ? "text-text-muted line-through" : "text-[#111111]"
+                  }`
             }
           >
             {task.title}
@@ -522,7 +530,7 @@ export default function TaskItemBase({
               ))}
             </div>
           ) : (
-            <p className="mt-1 text-xs text-text-secondary">
+            <p className="mt-1 text-[0.75rem] text-text-muted">
               {meta.join(" • ")}
             </p>
           )}
