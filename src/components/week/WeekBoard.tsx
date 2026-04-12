@@ -188,10 +188,10 @@ function WeekDayLane({
       }}
       className={`flex min-h-[40rem] flex-col rounded-[12px] border transition-colors ${
         isOver
-          ? "border-[#22c55e]/50 bg-[#22c55e]/12 shadow-none"
+          ? "border-[#1db954]/40 bg-[rgba(29,185,84,0.08)]"
           : isToday
-            ? "border-[1.5px] border-[rgba(34,197,94,0.3)] bg-[rgba(34,197,94,0.06)] shadow-none"
-            : "border-border bg-[#f9f9f9]"
+            ? "border-[1.5px] border-[rgba(29,185,84,0.25)] bg-[rgba(29,185,84,0.04)]"
+            : "border-[rgba(0,0,0,0.08)] bg-[#f5f5f7]"
       }`}
     >
       <header className={`border-b px-4 py-4 ${isToday ? "border-accent/25" : "border-border"}`}>
@@ -210,7 +210,7 @@ function WeekDayLane({
               {day.dayNumber}
             </p>
             {isToday ? (
-              <span className="mt-2 inline-flex rounded-full bg-[#22c55e] px-2.5 py-1 text-[0.65rem] font-medium uppercase tracking-[0.08em] text-white">
+              <span className="mt-2 inline-flex rounded-full bg-[#1db954] px-2.5 py-1 text-[0.65rem] font-medium uppercase tracking-[0.08em] text-white">
                 Today
               </span>
             ) : null}
@@ -236,8 +236,10 @@ function WeekDayLane({
         ))}
 
         <div
-          className={`mt-auto rounded-[8px] border-[1.5px] border-dashed px-3 py-4 ${
-            isToday ? "border-[#22c55e]/20 bg-white/60" : "border-[#e5e7eb] bg-white/70"
+          className={`mt-auto rounded-[10px] border-[1.5px] border-dashed px-3 py-4 ${
+            isToday
+              ? "border-[rgba(29,185,84,0.18)] bg-white/50"
+              : "border-[rgba(0,0,0,0.08)] bg-white/60"
           }`}
         >
           <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-text-muted">
@@ -410,13 +412,13 @@ export default function WeekBoard({ weekData }: WeekBoardProps) {
               <p className="text-base font-semibold text-text-primary">Project progress</p>
               <p className="mt-1 text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Weekly execution</p>
             </div>
-            <p className="text-sm font-semibold text-[#22c55e]">
+            <p className="text-sm font-semibold text-[#1db954]">
               {Math.round((boardState.days.filter((day) => day.completed > 0).length / 7) * 100)}%
             </p>
           </div>
           <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#e5e7eb]">
             <div
-              className="h-full rounded-full bg-[#22c55e]"
+              className="h-full rounded-full bg-[#1db954]"
               style={{ width: `${Math.round((boardState.days.filter((day) => day.completed > 0).length / 7) * 100)}%` }}
             />
           </div>

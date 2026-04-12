@@ -20,7 +20,7 @@ export const projects = pgTable(
     userId: uuid('user_id').notNull(),
     name: text('name').notNull(),
     description: text('description'),
-    color: text('color').default('#22c55e'),
+    color: text('color').default('#1db954'),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow(),
     archivedAt: timestamp('archived_at', { withTimezone: true }),
   },

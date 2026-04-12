@@ -17,16 +17,16 @@ export default function TaskStatusButton({
 
   const className =
     tone === "accent"
-      ? "border-[#22c55e] bg-[#22c55e] text-white hover:bg-[#16a34a]"
+      ? "rounded-full bg-[#1db954] px-4 py-2 text-[12px] font-semibold text-white hover:bg-[#169c45] active:scale-[0.97] shadow-[0_1px_3px_rgba(29,185,84,0.3)]"
       : tone === "warning"
-        ? "border-[#d97706]/25 bg-[#fffbeb] text-[#d97706] hover:bg-[#fef3c7]"
-        : "border-[#e5e7eb] bg-white text-[#6b7280] hover:bg-[#f9f9f9] hover:text-[#111111]";
+        ? "rounded-full bg-[#fff8ed] px-4 py-2 text-[12px] font-semibold text-[#b45309] hover:bg-[#fde68a] active:scale-[0.97]"
+        : "rounded-full bg-black/[0.05] px-4 py-2 text-[12px] font-semibold text-[#1d1d1f] hover:bg-black/[0.08] active:scale-[0.97]";
 
   return (
     <button
       type="submit"
       disabled={pending}
-      className={`inline-flex items-center justify-center rounded-[8px] border px-3 py-2 text-[0.8rem] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
+      className={`inline-flex items-center justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
     >
       {pending ? pendingLabel : children}
     </button>

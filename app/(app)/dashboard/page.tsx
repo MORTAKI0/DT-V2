@@ -7,13 +7,13 @@ const dashboardTheme = {
   "--token-surface": "#ffffff",
   "--token-surface-elevated": "#f9fafb",
   "--token-border": "#e5e7eb",
-  "--token-accent": "#22c55e",
-  "--token-accent-dark": "#16a34a",
+  "--token-accent": "#1db954",
+  "--token-accent-dark": "#169c45",
   "--token-warning": "#d97706",
   "--token-danger": "#dc2626",
-  "--token-text-primary": "#111111",
-  "--token-text-secondary": "#6b7280",
-  "--token-text-muted": "#9ca3af",
+  "--token-text-primary": "#1d1d1f",
+  "--token-text-secondary": "#6e6e73",
+  "--token-text-muted": "#86868b",
 } as CSSProperties;
 
 const todayTasks = [
@@ -41,7 +41,7 @@ function DashboardTaskRow({
     <div className="flex items-center justify-between gap-4 rounded-[8px] border border-[#e5e7eb] bg-white px-4 py-3">
       <div className="min-w-0 flex items-center gap-3">
         {state === "completed" ? (
-          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#f0fdf4] text-[#16a34a]">
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[rgba(29,185,84,0.07)] text-[#169c45]">
             <CheckCheck className="h-3.5 w-3.5" />
           </span>
         ) : (
@@ -60,7 +60,10 @@ function DashboardTaskRow({
 
       <div className="flex shrink-0 items-center gap-2">
         {state === "active" ? (
-          <span className="rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-1 text-[0.7rem] font-medium uppercase tracking-[0.08em] text-[#16a34a]">
+          <span
+            className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#1db954]"
+            style={{ background: "rgba(29,185,84,0.10)", border: "1px solid rgba(29,185,84,0.2)" }}
+          >
             Active
           </span>
         ) : null}
@@ -72,23 +75,21 @@ function DashboardTaskRow({
   );
 }
 
-function StatCard({
-  icon: Icon,
-  label,
-  value,
-}: Readonly<{
-  icon: typeof Gauge;
-  label: string;
-  value: string;
-}>) {
+function StatCard({ icon: Icon, label, value }: Readonly<{ icon: typeof Gauge; label: string; value: string }>) {
   return (
-    <article className="flex min-h-[120px] flex-col justify-between rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6">
-      <Icon className="h-5 w-5 text-[#22c55e]" />
-      <div className="mt-5">
-        <p className="font-display-metric text-[2rem] leading-none text-[#111111]">
+    <article
+      className="flex min-h-[128px] flex-col justify-between rounded-[14px] bg-[#f5f5f7] px-6 py-6"
+      style={{ boxShadow: "var(--shadow-card)" }}
+    >
+      <Icon className="h-[18px] w-[18px] text-[#1db954]" />
+      <div>
+        <p
+          className="font-display-metric text-[2.25rem] leading-none text-[#1d1d1f]"
+          style={{ fontFeatureSettings: '"tnum"' }}
+        >
           {value}
         </p>
-        <p className="mt-2 text-[0.65rem] uppercase tracking-[0.08em] text-[#9ca3af]">
+        <p className="mt-1.5 text-[13px] font-medium text-[#86868b]">
           {label}
         </p>
       </div>
@@ -100,7 +101,7 @@ export default function DashboardPage() {
   return (
     <div style={dashboardTheme} className="flex min-h-full flex-col gap-6 pb-10 text-text-primary">
       <section className="px-1 py-1">
-        <h1 className="text-[2rem] font-bold tracking-[-0.04em] text-[#111111]">
+        <h1 className="text-[2rem] font-bold tracking-[-0.04em] text-[#1d1d1f]">
           Welcome back, DoItTimer
         </h1>
         <p className="mt-2 text-sm text-text-secondary">
@@ -109,12 +110,12 @@ export default function DashboardPage() {
       </section>
 
       <section className="grid gap-4 xl:grid-cols-[1.35fr_0.95fr]">
-        <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+        <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6" style={{ boxShadow: "var(--shadow-card)" }}>
           <div className="flex items-center justify-between gap-3">
-            <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#9ca3af]">
+            <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#86868b]">
               Today
             </p>
-            <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#16a34a]">
+            <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#169c45]">
               4 Tasks
             </p>
           </div>
@@ -131,17 +132,20 @@ export default function DashboardPage() {
         </article>
 
         <div className="space-y-4">
-          <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
-            <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#9ca3af]">
+          <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6" style={{ boxShadow: "var(--shadow-card)" }}>
+            <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#86868b]">
               Focus Meter
             </p>
 
             <div className="mt-6 flex items-center justify-between gap-6">
               <div>
-                <p className="font-display-metric text-[3.5rem] leading-none text-[#111111]">
+                <p
+                  className="font-display-metric text-[3.75rem] leading-none text-[#1d1d1f]"
+                  style={{ fontFeatureSettings: '"tnum"' }}
+                >
                   24
                 </p>
-                <p className="mt-3 text-[0.65rem] uppercase tracking-[0.08em] text-[#9ca3af]">
+                <p className="mt-3 text-[0.65rem] uppercase tracking-[0.08em] text-[#86868b]">
                   Minutes Elapsed
                 </p>
               </div>
@@ -161,7 +165,7 @@ export default function DashboardPage() {
                     cy="60"
                     r="48"
                     fill="none"
-                    stroke="#22c55e"
+                    stroke="#1db954"
                     strokeLinecap="round"
                     strokeWidth="10"
                     strokeDasharray="301.59"
@@ -169,32 +173,32 @@ export default function DashboardPage() {
                   />
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <TimerReset className="h-5 w-5 text-[#22c55e]" />
+                  <TimerReset className="h-5 w-5 text-[#1db954]" />
                 </div>
               </div>
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[#e5e7eb] pt-5">
               <div>
-                <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#9ca3af]">
+                <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#86868b]">
                   Streak
                 </p>
-                <p className="mt-2 text-xl font-bold text-[#111111]">24</p>
+                <p className="mt-2 text-xl font-bold text-[#1d1d1f]">24</p>
               </div>
               <div>
-                <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#9ca3af]">
+                <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#86868b]">
                   Total
                 </p>
-                <p className="mt-2 text-xl font-bold text-[#111111]">17</p>
+                <p className="mt-2 text-xl font-bold text-[#1d1d1f]">17</p>
               </div>
             </div>
           </article>
 
-          <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f4f4f4] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+          <article className="rounded-[12px] border border-[#e5e7eb] bg-[#f4f4f4] px-6 py-6" style={{ boxShadow: "var(--shadow-card)" }}>
             <div className="flex h-14 w-14 items-center justify-center rounded-[16px] border border-[#e5e7eb] bg-white">
-              <CalendarDays className="h-6 w-6 text-[#9ca3af]" />
+              <CalendarDays className="h-6 w-6 text-[#86868b]" />
             </div>
-            <p className="mt-4 text-xl font-bold text-[#111111]">
+            <p className="mt-4 text-xl font-bold text-[#1d1d1f]">
               Start your focus streak today!
             </p>
             <p className="mt-2 text-sm leading-6 text-text-secondary">

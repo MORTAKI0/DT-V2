@@ -29,7 +29,7 @@ function SubmitButton({
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex items-center justify-center rounded-full bg-[#22c55e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#16a34a] disabled:cursor-not-allowed disabled:opacity-60"
+      className="inline-flex items-center justify-center rounded-full bg-[#1db954] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#169c45] disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? "Saving..." : label}
     </button>
@@ -102,7 +102,7 @@ export default function AddTaskForm({
             required
             maxLength={200}
             placeholder={titlePlaceholder}
-            className="mt-2 w-full rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-[#22c55e]"
+            className="mt-2 w-full rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-[#1db954]"
           />
         </label>
 
@@ -113,7 +113,7 @@ export default function AddTaskForm({
               name="estimate"
               type="text"
               placeholder="1h 30m"
-              className="mt-2 w-full rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-[#22c55e]"
+              className="mt-2 w-full rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-[#1db954]"
             />
           </label>
 
@@ -123,7 +123,7 @@ export default function AddTaskForm({
               name="scheduledDate"
               type="date"
               defaultValue={defaultScheduledDate}
-              className="mt-2 w-full rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-text-primary outline-none transition-colors focus:border-[#22c55e]"
+              className="mt-2 w-full rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-text-primary outline-none transition-colors focus:border-[#1db954]"
             />
           </label>
 
@@ -132,7 +132,7 @@ export default function AddTaskForm({
             <select
               name="projectId"
               defaultValue=""
-              className="mt-2 w-full rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-text-primary outline-none transition-colors focus:border-[#22c55e]"
+              className="mt-2 w-full rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-text-primary outline-none transition-colors focus:border-[#1db954]"
             >
               <option value="">No project</option>
               {availableProjects.map((project) => (

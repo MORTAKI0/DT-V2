@@ -2,72 +2,125 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #ffffff;
-  --bg-card: #f9f9f9;
-  --bg-card-alt: #f4f4f4;
-  --border-default: 1px solid #e5e7eb;
-  --border-accent: 1.5px solid rgba(34, 197, 94, 0.3);
-  --border-radius-card: 12px;
-  --border-radius-pill: 9999px;
-  --border-radius-input: 10px;
-  --text-primary: #111111;
-  --text-secondary: #6b7280;
-  --text-muted: #9ca3af;
-  --accent: #22c55e;
-  --accent-hover: #16a34a;
-  --accent-tint-bg: #f0fdf4;
-  --accent-tint-border: #bbf7d0;
-  --overdue-bg: #fffbeb;
-  --overdue-text: #d97706;
-  --complete-bg: #f0fdf4;
-  --complete-text: #16a34a;
-  --font-base: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Impact", "Arial Black", "Copperplate Gothic Bold", sans-serif;
-  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.06);
 
-  --token-background: var(--bg-canvas);
-  --token-bg: var(--bg-canvas);
-  --token-surface: var(--bg-card);
-  --token-surface-elevated: var(--bg-card-alt);
-  --token-border: #e5e7eb;
-  --token-accent: var(--accent);
-  --token-accent-dark: var(--accent-hover);
-  --token-danger: #dc2626;
-  --token-warning: var(--overdue-text);
-  --token-text-primary: var(--text-primary);
-  --token-text-secondary: var(--text-secondary);
-  --token-text-muted: var(--text-muted);
-  --token-radius-card: var(--border-radius-card);
-  --token-radius-control: var(--border-radius-input);
-  --token-radius-pill: var(--border-radius-pill);
+  /* ── Apple color primitives ── */
+  --apple-label-primary:     #1d1d1f;
+  --apple-label-secondary:   #6e6e73;
+  --apple-label-tertiary:    #86868b;
+  --apple-label-quaternary:  #acacb0;
+  --apple-fill-primary:      rgba(120, 120, 128, 0.20);
+  --apple-fill-secondary:    rgba(120, 120, 128, 0.16);
+  --apple-fill-tertiary:     rgba(118, 118, 128, 0.12);
+  --apple-bg-primary:        #ffffff;
+  --apple-bg-secondary:      #f5f5f7;
+  --apple-bg-tertiary:       #ebebed;
+  --apple-separator:         rgba(60, 60, 67, 0.12);
+  --apple-separator-opaque:  #d1d1d6;
 
-  --sidebar-bg: #111111;
-  --sidebar-surface: #171717;
-  --sidebar-surface-elevated: #1f1f1f;
-  --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-text-primary: #ffffff;
-  --sidebar-text-secondary: #d1d5db;
-  --sidebar-text-muted: #9ca3af;
+  /* ── Accent (warmer green — not raw Tailwind green-500) ── */
+  --accent:              #1db954;
+  --accent-hover:        #169c45;
+  --accent-tint-bg:      #f0fdf5;
+  --accent-tint-border:  #bbf7d0;
+
+  /* ── Surface ── */
+  --bg-canvas:    #fafafa;
+  --bg-card:      #f5f5f7;
+  --bg-card-alt:  #efefef;
+
+  /* ── Borders ── */
+  --border-default: 1px solid rgba(0, 0, 0, 0.08);
+  --border-subtle:  1px solid rgba(0, 0, 0, 0.04);
+  --border-accent:  1.5px solid rgba(29, 185, 84, 0.28);
+
+  /* ── Border radius ── */
+  --border-radius-card:    14px;
+  --border-radius-pill:    9999px;
+  --border-radius-input:   10px;
+  --border-radius-control: 10px;
+
+  /* ── Typography ── */
+  --text-primary:   var(--apple-label-primary);
+  --text-secondary: var(--apple-label-secondary);
+  --text-muted:     var(--apple-label-tertiary);
+
+  /* ── Shadows (layered, Apple-style) ── */
+  --shadow-sm:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 1px 4px rgba(0, 0, 0, 0.03);
+
+  --shadow-card:
+    0 0 0 0.5px rgba(0, 0, 0, 0.06),
+    0 2px 8px  rgba(0, 0, 0, 0.06),
+    0 8px 24px rgba(0, 0, 0, 0.04);
+
+  --shadow-elevated:
+    0 0 0 0.5px rgba(0, 0, 0, 0.08),
+    0 4px 16px  rgba(0, 0, 0, 0.08),
+    0 16px 48px rgba(0, 0, 0, 0.06);
+
+  --shadow-modal:
+    0 0 0 0.5px rgba(0, 0, 0, 0.12),
+    0 8px 32px  rgba(0, 0, 0, 0.12),
+    0 32px 80px rgba(0, 0, 0, 0.10);
+
+  /* ── Design tokens (used by Tailwind @theme) ── */
+  --token-background:       var(--bg-canvas);
+  --token-bg:               var(--bg-canvas);
+  --token-surface:          var(--bg-card);
+  --token-surface-elevated: var(--apple-bg-primary);
+  --token-border:           var(--apple-separator);
+  --token-accent:           var(--accent);
+  --token-accent-dark:      var(--accent-hover);
+  --token-danger:           #dc2626;
+  --token-warning:          #d97706;
+  --token-text-primary:     var(--apple-label-primary);
+  --token-text-secondary:   var(--apple-label-secondary);
+  --token-text-muted:       var(--apple-label-tertiary);
+  --token-radius-card:      var(--border-radius-card);
+  --token-radius-control:   var(--border-radius-control);
+  --token-radius-pill:      var(--border-radius-pill);
+
+  /* ── Overdue / complete semantic ── */
+  --overdue-bg:    #fffbeb;
+  --overdue-text:  #d97706;
+  --complete-bg:   #f0fdf5;
+  --complete-text: #169c45;
+
+  /* ── Sidebar (stays dark) ── */
+  --sidebar-bg:               #111111;
+  --sidebar-surface:          #181818;
+  --sidebar-surface-elevated: #202020;
+  --sidebar-border:           rgba(255, 255, 255, 0.07);
+  --sidebar-text-primary:     #ffffff;
+  --sidebar-text-secondary:   #d1d5db;
+  --sidebar-text-muted:       #9ca3af;
+
+  /* ── Font stacks ── */
+  --font-base:    -apple-system, BlinkMacSystemFont, "SF Pro Text",
+                  "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+                  "Helvetica Neue", sans-serif;
 }
 
 @theme inline {
-  --color-bg: var(--token-bg);
-  --color-background: var(--token-background);
-  --color-surface: var(--token-surface);
+  --color-bg:               var(--token-bg);
+  --color-background:       var(--token-background);
+  --color-surface:          var(--token-surface);
   --color-surface-elevated: var(--token-surface-elevated);
-  --color-border: var(--token-border);
-  --color-accent: var(--token-accent);
-  --color-accent-dark: var(--token-accent-dark);
-  --color-danger: var(--token-danger);
-  --color-warning: var(--token-warning);
-  --color-text-primary: var(--token-text-primary);
-  --color-text-secondary: var(--token-text-secondary);
-  --color-text-muted: var(--token-text-muted);
-  --font-sans: var(--font-app-sans);
-  --font-mono: var(--font-app-sans);
-  --radius-card: var(--token-radius-card);
-  --radius-control: var(--token-radius-control);
-  --radius-pill: var(--token-radius-pill);
+  --color-border:           var(--token-border);
+  --color-accent:           var(--token-accent);
+  --color-accent-dark:      var(--token-accent-dark);
+  --color-danger:           var(--token-danger);
+  --color-warning:          var(--token-warning);
+  --color-text-primary:     var(--token-text-primary);
+  --color-text-secondary:   var(--token-text-secondary);
+  --color-text-muted:       var(--token-text-muted);
+  --font-sans:              var(--font-app-sans);
+  --font-mono:              var(--font-app-sans);
+  --radius-card:            var(--token-radius-card);
+  --radius-control:         var(--token-radius-control);
+  --radius-pill:            var(--token-radius-pill);
 }
 
 html {
@@ -80,12 +133,14 @@ body {
   background: var(--token-background);
   color: var(--token-text-primary);
   font-family: var(--font-base);
-  font-weight: 700;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 :where(p, span, label, input, select, textarea, summary, li, a) {
   font-family: var(--font-base);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 :where(button) {
@@ -93,42 +148,63 @@ body {
   font-weight: 600;
 }
 
-a.inline-flex {
-  font-weight: 600;
-}
-
-.font-mono {
-  font-family: var(--font-base) !important;
-  font-weight: 500;
-}
-
+/* ── Metric display — Apple tabular numerals, NO Impact ── */
 .font-display-metric {
   font-family: var(--font-display);
-  font-weight: 900;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "ss01";
 }
 
+/* ── Utility surfaces ── */
 .surface-card {
-  background: var(--bg-card);
-  border: var(--border-default);
+  background:    var(--bg-card);
+  border:        var(--border-default);
   border-radius: var(--border-radius-card);
-  box-shadow: var(--shadow-card);
+  box-shadow:    var(--shadow-card);
 }
 
 .surface-card-alt {
-  background: var(--bg-card-alt);
-  border: var(--border-default);
+  background:    var(--bg-card-alt);
+  border:        var(--border-default);
   border-radius: var(--border-radius-card);
-  box-shadow: var(--shadow-card);
+  box-shadow:    var(--shadow-card);
 }
 
+/* ── Apple-style transitions ── */
+*, *::before, *::after {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button, [role="button"], a {
+  transition:
+    background-color 120ms,
+    border-color     120ms,
+    color            120ms,
+    box-shadow       120ms,
+    transform        100ms;
+}
+
+button:active, [role="button"]:active {
+  transform: scale(0.97);
+}
+
+/* ── Sidebar theme override ── */
 .sidebar-theme {
-  --token-background: var(--sidebar-bg);
-  --token-bg: var(--sidebar-bg);
-  --token-surface: var(--sidebar-surface);
+  --token-background:       var(--sidebar-bg);
+  --token-bg:               var(--sidebar-bg);
+  --token-surface:          var(--sidebar-surface);
   --token-surface-elevated: var(--sidebar-surface-elevated);
-  --token-border: var(--sidebar-border);
-  --token-text-primary: var(--sidebar-text-primary);
-  --token-text-secondary: var(--sidebar-text-secondary);
-  --token-text-muted: var(--sidebar-text-muted);
+  --token-border:           var(--sidebar-border);
+  --token-text-primary:     var(--sidebar-text-primary);
+  --token-text-secondary:   var(--sidebar-text-secondary);
+  --token-text-muted:       var(--sidebar-text-muted);
+}
+
+/* ── Font mono override (use system stack, not monospace) ── */
+.font-mono {
+  font-family: var(--font-base) !important;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }

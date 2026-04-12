@@ -20,7 +20,7 @@ function StatCard({
       ? "border-[#e5e7eb] bg-[var(--complete-bg)] text-[var(--complete-text)]"
       : tone === "warning"
         ? "border-[#e5e7eb] bg-[var(--overdue-bg)] text-[var(--overdue-text)]"
-        : "border-[#e5e7eb] bg-[var(--bg-card)] text-[#111111]";
+        : "border-[#e5e7eb] bg-[var(--bg-card)] text-[#1d1d1f]";
 
   return (
     <div className={`rounded-[12px] border px-6 py-6 ${toneClassName}`}>

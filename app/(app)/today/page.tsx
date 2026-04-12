@@ -14,13 +14,13 @@ const todayTheme = {
   "--token-surface": "#ffffff",
   "--token-surface-elevated": "#f9fafb",
   "--token-border": "#e5e7eb",
-  "--token-accent": "#22c55e",
-  "--token-accent-dark": "#16a34a",
+  "--token-accent": "#1db954",
+  "--token-accent-dark": "#169c45",
   "--token-warning": "#d97706",
   "--token-danger": "#dc2626",
-  "--token-text-primary": "#111111",
-  "--token-text-secondary": "#6b7280",
-  "--token-text-muted": "#9ca3af",
+  "--token-text-primary": "#1d1d1f",
+  "--token-text-secondary": "#6e6e73",
+  "--token-text-muted": "#86868b",
   "--token-radius-card": "12px",
   "--token-radius-control": "10px",
   "--token-radius-pill": "999px",
@@ -56,8 +56,8 @@ function WeeklyProgressCard({
   const labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
   return (
-    <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-5 py-5">
-      <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-[#9ca3af]">
+    <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-5 py-5" style={{ boxShadow: "var(--shadow-card)" }}>
+      <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-[#86868b]">
         Weekly Progress
       </p>
       <div className="mt-5 flex items-end justify-between gap-2">
@@ -66,26 +66,26 @@ function WeeklyProgressCard({
             <div className="flex h-[92px] w-full max-w-7 items-end">
               <div
                 className={`w-full rounded-[4px] ${
-                  bar.tone === "active" ? "bg-[#22c55e]" : "bg-[#e5e7eb]"
+                  bar.tone === "active" ? "bg-[#1db954]" : "bg-[#e5e7eb]"
                 }`}
                 style={{ height: `${bar.height}px` }}
               />
             </div>
-            <span className="text-[0.65rem] text-[#9ca3af]">{labels[index]}</span>
+            <span className="text-[0.65rem] text-[#86868b]">{labels[index]}</span>
           </div>
         ))}
       </div>
 
       <div className="mt-6">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-[#9ca3af]">
+          <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-[#86868b]">
             Daily Goal
           </p>
-          <p className="text-sm font-semibold text-[#22c55e]">{goalPercent}%</p>
+          <p className="text-sm font-semibold text-[#1db954]">{goalPercent}%</p>
         </div>
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#e5e7eb]">
           <div
-            className="h-full rounded-full bg-[#22c55e]"
+            className="h-full rounded-full bg-[#1db954]"
             style={{ width: `${goalPercent}%` }}
           />
         </div>
@@ -103,7 +103,7 @@ function FocusSessionCard({ inProgressCount }: Readonly<{ inProgressCount: numbe
       : "Start one task, keep noise low, and turn Today back into a sharp work surface.";
 
   return (
-    <section className="rounded-[16px] bg-[#22c55e] px-5 py-5 text-white shadow-[0_24px_60px_rgba(34,197,94,0.18)]">
+    <section className="rounded-[16px] bg-[#1db954] px-5 py-5 text-white shadow-[0_24px_60px_rgba(29,185,84,0.18)]">
       <Rocket className="h-5 w-5" />
       <h3 className="mt-4 text-base font-semibold">{title}</h3>
       <p className="mt-2 text-[0.8rem] leading-6 text-white/85">{body}</p>
@@ -137,24 +137,24 @@ export default async function TodayPage() {
         <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1.7fr)_20rem]">
           <div className="space-y-6">
             {hasOverdueTasks ? (
-              <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+              <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-5" style={{ boxShadow: "var(--shadow-card)" }}>
                 <div className="flex flex-col gap-4 border-b border-[#e5e7eb] pb-5 lg:flex-row lg:items-end lg:justify-between">
                   <div className="max-w-2xl">
-                    <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-[#9ca3af]">
+                    <p className="text-[0.65rem] font-medium uppercase tracking-[0.24em] text-[#86868b]">
                       Carryover
                     </p>
-                    <h2 className="mt-3 text-xl font-semibold tracking-[-0.03em] text-[#111111]">
+                    <h2 className="mt-3 text-xl font-semibold tracking-[-0.03em] text-[#1d1d1f]">
                       Clear overdue work before fresh tasks start slipping.
                     </h2>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3">
-                    <OpenAddTaskButton className="inline-flex items-center justify-center rounded-full bg-[#22c55e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#16a34a]">
+                    <OpenAddTaskButton className="inline-flex items-center justify-center rounded-full bg-[#1db954] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#169c45]">
                       Add recovery task
                     </OpenAddTaskButton>
                     <Link
                       href="/week"
-                      className="inline-flex items-center justify-center rounded-full border border-[#e5e7eb] px-4 py-2.5 text-sm text-text-secondary transition-colors hover:bg-[#f9fafb] hover:text-[#111111]"
+                      className="inline-flex items-center justify-center rounded-full border border-[#e5e7eb] px-4 py-2.5 text-sm text-text-secondary transition-colors hover:bg-[#f9fafb] hover:text-[#1d1d1f]"
                     >
                       Review week
                     </Link>
@@ -174,10 +174,10 @@ export default async function TodayPage() {
               </section>
             ) : null}
 
-            <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+            <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-5" style={{ boxShadow: "var(--shadow-card)" }}>
               <div className="flex flex-col gap-4 border-b border-[#e5e7eb] pb-5 lg:flex-row lg:items-end lg:justify-between">
                 <div className="max-w-2xl">
-                  <h2 className="text-[1.25rem] font-semibold tracking-[-0.03em] text-[#111111]">
+                  <h2 className="text-[1.25rem] font-semibold tracking-[-0.03em] text-[#1d1d1f]">
                     Work the list
                   </h2>
                   <p className="mt-2 text-sm text-text-secondary">
@@ -186,12 +186,12 @@ export default async function TodayPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  <OpenAddTaskButton className="inline-flex items-center justify-center rounded-full bg-[#22c55e] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#16a34a]">
+                  <OpenAddTaskButton className="inline-flex items-center justify-center rounded-full bg-[#1db954] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#169c45]">
                     Add task for today
                   </OpenAddTaskButton>
                   <Link
                     href="/projects"
-                    className="inline-flex items-center justify-center rounded-full border border-[#e5e7eb] px-4 py-2.5 text-sm text-text-secondary transition-colors hover:bg-[#f9fafb] hover:text-[#111111]"
+                    className="inline-flex items-center justify-center rounded-full border border-[#e5e7eb] px-4 py-2.5 text-sm text-text-secondary transition-colors hover:bg-[#f9fafb] hover:text-[#1d1d1f]"
                   >
                     Browse projects
                   </Link>
@@ -212,7 +212,7 @@ export default async function TodayPage() {
               ) : (
                 <div className="mt-5 rounded-[10px] border border-dashed border-[#d1d5db] px-5 py-8">
                   <div className="max-w-2xl">
-                    <h3 className="text-base font-medium text-[#111111]">
+                    <h3 className="text-base font-medium text-[#1d1d1f]">
                       {hasOverdueTasks
                         ? "Nothing new is scheduled yet."
                         : "Today is open and waiting for a first move."}
@@ -228,7 +228,7 @@ export default async function TodayPage() {
 
               <div className="mt-5 rounded-[10px] border-[1.5px] border-dashed border-[#d1d5db] px-5 py-4">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#f0fdf4] text-[#22c55e]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[rgba(29,185,84,0.07)] text-[#1db954]">
                     <Plus className="h-4 w-4" />
                   </span>
                   <div>
@@ -258,9 +258,9 @@ export default async function TodayPage() {
               total={summary.total}
             />
             <FocusSessionCard inProgressCount={inProgressCount} />
-            <section className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-5 py-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
-              <p className="flex items-center gap-2 text-sm font-semibold text-[#111111]">
-                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#22c55e]/10 text-[#22c55e]">
+            <section className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-5 py-5" style={{ boxShadow: "var(--shadow-card)" }}>
+              <p className="flex items-center gap-2 text-sm font-semibold text-[#1d1d1f]">
+                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[rgba(29,185,84,0.10)] text-[#1db954]">
                   <Rocket className="h-3.5 w-3.5" />
                 </span>
                 Productivity Insight

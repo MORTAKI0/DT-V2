@@ -12,13 +12,13 @@ const projectsTheme = {
   "--token-surface": "#ffffff",
   "--token-surface-elevated": "#f9fafb",
   "--token-border": "#e5e7eb",
-  "--token-accent": "#22c55e",
-  "--token-accent-dark": "#16a34a",
+  "--token-accent": "#1db954",
+  "--token-accent-dark": "#169c45",
   "--token-warning": "#d97706",
   "--token-danger": "#dc2626",
-  "--token-text-primary": "#111111",
-  "--token-text-secondary": "#6b7280",
-  "--token-text-muted": "#9ca3af",
+  "--token-text-primary": "#1d1d1f",
+  "--token-text-secondary": "#6e6e73",
+  "--token-text-muted": "#86868b",
 } as CSSProperties;
 
 export default async function ProjectsPage() {
@@ -45,29 +45,33 @@ export default async function ProjectsPage() {
             <button type="button" className="inline-flex items-center justify-center rounded-full border border-border px-4 py-2 text-sm font-semibold text-text-primary">
               Export Report
             </button>
-            <button type="button" className="inline-flex items-center justify-center rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white">
+            <button
+              type="button"
+              className="inline-flex items-center justify-center rounded-full bg-[#1db954] px-5 py-2 text-[13px] font-semibold text-white hover:bg-[#169c45] active:scale-[0.97]"
+              style={{ boxShadow: "0 1px 3px rgba(29,185,84,0.3)" }}
+            >
               Quick Analysis
             </button>
           </div>
         </div>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+          <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6" style={{ boxShadow: "var(--shadow-card)" }}>
             <p className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Backlog</p>
             <p className="font-display-metric mt-3 text-2xl text-text-primary">{backlogCount}</p>
-            <p className="mt-2 text-xs text-[#22c55e]">+12%</p>
+            <p className="mt-2 text-xs text-[#1db954]">+12%</p>
           </div>
-          <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+          <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6" style={{ boxShadow: "var(--shadow-card)" }}>
             <p className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Project Tasks</p>
             <p className="font-display-metric mt-3 text-2xl text-text-primary">{groupedTaskCount}</p>
             <p className="mt-2 text-xs text-text-secondary">Active</p>
           </div>
-          <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+          <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6" style={{ boxShadow: "var(--shadow-card)" }}>
             <p className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Managed Projects</p>
             <p className="font-display-metric mt-3 text-2xl text-text-primary">{projects.length}</p>
-            <p className="mt-2 text-xs text-[#22c55e]">+3 this month</p>
+            <p className="mt-2 text-xs text-[#1db954]">+3 this month</p>
           </div>
-          <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+          <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6" style={{ boxShadow: "var(--shadow-card)" }}>
             <p className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Planned Time</p>
             <p className="font-display-metric mt-3 text-2xl text-text-primary">
               {formatMinutesCompact(
@@ -82,7 +86,7 @@ export default async function ProjectsPage() {
 
       <ProjectManagementPanel projects={projects} />
 
-      <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+      <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-5" style={{ boxShadow: "var(--shadow-card)" }}>
         <p className="text-sm font-mono uppercase tracking-[0.24em] text-text-muted">
           Quick Add
         </p>
@@ -99,7 +103,7 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+      <section className="rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-5" style={{ boxShadow: "var(--shadow-card)" }}>
         <p className="text-sm font-mono uppercase tracking-[0.24em] text-text-muted">
           Backlog
         </p>
@@ -135,7 +139,7 @@ export default async function ProjectsPage() {
         )}
       </section>
 
-      <section className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+      <section className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-6 py-6" style={{ boxShadow: "var(--shadow-card)" }}>
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-base font-semibold text-text-primary">Workspace Health</h2>

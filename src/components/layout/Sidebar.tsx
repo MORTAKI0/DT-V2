@@ -3,7 +3,6 @@
 import {
   FolderKanban,
   LayoutDashboard,
-  ListTodo,
   Plus,
   TimerReset,
   Waves,
@@ -36,22 +35,31 @@ export default function Sidebar({ user }: SidebarProps) {
   return (
     <aside className="sidebar-theme fixed inset-y-0 left-0 z-30 hidden w-80 bg-[var(--sidebar-bg)] lg:flex lg:flex-col">
       <div className="flex h-full flex-col px-5 py-5 text-[var(--sidebar-text-primary)]">
-        <div className="rounded-[18px] border border-[var(--sidebar-border)] bg-[var(--sidebar-surface)] px-4 py-4 shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
+        <div
+          className="rounded-[18px] px-4 py-4"
+          style={{
+            background: "linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%)",
+            border: "1px solid rgba(255,255,255,0.07)",
+          }}
+        >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-mono uppercase tracking-[0.24em] text-[var(--sidebar-text-muted)]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/35">
                 DoItTimer
               </p>
-              <p className="mt-3 text-lg font-semibold text-[var(--sidebar-text-primary)]">
-                Focused work, one session at a time.
+              <p className="mt-2.5 text-[15px] font-semibold leading-snug text-white">
+                Focused work, one<br />session at a time.
               </p>
             </div>
-            <div className="rounded-full border border-[#22c55e]/30 bg-[#22c55e]/12 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.18em] text-[#22c55e]">
+            <div
+              className="shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#4ade80]"
+              style={{ background: "rgba(29,185,84,0.12)", border: "1px solid rgba(29,185,84,0.2)" }}
+            >
               v2
             </div>
           </div>
-          <p className="mt-3 text-sm leading-6 text-[var(--sidebar-text-muted)]">
-            Plan, time, and close your work from a single calm control surface.
+          <p className="mt-3 text-[13px] leading-[1.6] text-white/40">
+            Plan, time, and close your work from a single calm surface.
           </p>
         </div>
 
@@ -62,7 +70,7 @@ export default function Sidebar({ user }: SidebarProps) {
           <button
             type="button"
             onClick={openAddTaskModal}
-            className="mt-3 inline-flex w-full items-center justify-between rounded-full bg-[#22c55e] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#16a34a]"
+            className="mt-3 inline-flex w-full items-center justify-between rounded-full bg-[#1db954] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#169c45]"
           >
             <span className="inline-flex items-center gap-2">
               <Plus className="h-4 w-4" />
@@ -91,8 +99,8 @@ export default function Sidebar({ user }: SidebarProps) {
                   href={item.href}
                   className={`group rounded-full border px-4 py-3 text-sm transition-colors ${
                     isActive
-                      ? "border-[#22c55e] bg-[#22c55e] text-white"
-                      : "border-transparent text-[var(--sidebar-text-muted)] hover:bg-white/10 hover:text-white"
+                      ? "border-[#1db954] bg-[#1db954] text-white"
+                      : "border-transparent text-[var(--sidebar-text-muted)] hover:bg-white/[0.06] hover:text-white"
                   }`}
                 >
                   <span className="flex items-center gap-3">
@@ -112,25 +120,11 @@ export default function Sidebar({ user }: SidebarProps) {
             })}
           </nav>
 
-          <div className="mt-6 rounded-[18px] border border-[var(--sidebar-border)] bg-[var(--sidebar-surface)] px-4 py-4 text-sm text-[var(--sidebar-text-muted)]">
-            <div className="flex items-start gap-3">
-              <div className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-full border border-[var(--sidebar-border)] bg-[var(--sidebar-surface-elevated)]">
-                <ListTodo className="h-4 w-4 text-[var(--sidebar-text-muted)]" />
-              </div>
-              <div>
-                <p className="font-medium text-[var(--sidebar-text-primary)]">Task entry point</p>
-                <p className="mt-1 leading-6">
-                  The new-task button now opens the shared add-task modal and
-                  the keyboard shortcut works from protected screens.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div className="mt-6 rounded-[18px] border border-[var(--sidebar-border)] bg-[var(--sidebar-surface)] px-4 py-4 shadow-[0_24px_60px_rgba(0,0,0,0.2)]">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#22c55e] font-mono text-sm font-medium text-white">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1db954] font-mono text-sm font-medium text-white">
               {user.initials}
             </div>
             <div className="min-w-0">

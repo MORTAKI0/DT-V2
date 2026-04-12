@@ -33,9 +33,12 @@ export default function ProjectManagementPanel({
 
   return (
     <section className="grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(22rem,0.9fr)]">
-      <div className="rounded-[12px] border border-[#e5e7eb] bg-white px-7 py-7 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+      <div className="rounded-[12px] border border-[#e5e7eb] bg-white px-7 py-7" style={{ boxShadow: "var(--shadow-card)" }}>
         <div className="flex items-center gap-4">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#22c55e]/10 text-[#22c55e]">
+          <span
+            className="inline-flex h-12 w-12 items-center justify-center rounded-full text-[#1db954]"
+            style={{ background: "rgba(29,185,84,0.10)" }}
+          >
             <Sparkles className="h-8 w-8" />
           </span>
           <div>
@@ -51,7 +54,7 @@ export default function ProjectManagementPanel({
         <div className="mt-6 grid gap-3">
           <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-5 py-4">
             <div className="flex items-center gap-3">
-              <Download className="h-5 w-5 text-[#22c55e]" />
+              <Download className="h-5 w-5 text-[#1db954]" />
               <div>
                 <p className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Import from Jira</p>
                 <p className="mt-1 text-sm font-medium text-text-primary">Bring active delivery stream in</p>
@@ -60,7 +63,7 @@ export default function ProjectManagementPanel({
           </div>
           <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-5 py-4">
             <div className="flex items-center gap-3">
-              <Archive className="h-5 w-5 text-[#22c55e]" />
+              <Archive className="h-5 w-5 text-[#1db954]" />
               <div>
                 <p className="text-[0.65rem] uppercase tracking-[0.08em] text-text-muted">Archive Studio</p>
                 <p className="mt-1 text-sm font-medium text-text-primary">Store completed streams cleanly</p>
@@ -70,12 +73,14 @@ export default function ProjectManagementPanel({
         </div>
       </div>
 
-      <div className="min-w-0 rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-5 py-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+      <div className="min-w-0 rounded-[12px] border border-[#e5e7eb] bg-[#f9f9f9] px-5 py-5" style={{ boxShadow: "var(--shadow-card)" }}>
         <div className="flex items-end justify-between gap-4 border-b border-[#e5e7eb] pb-4">
           <div>
             <p className="text-base font-semibold text-text-primary">Active Projects</p>
-            <p className="mt-1 text-[0.8rem] text-[#22c55e]">View All</p>
           </div>
+          <button type="button" className="text-[12px] font-medium text-[#1db954] transition-colors hover:text-[#169c45]">
+            View all
+          </button>
         </div>
 
         <div className="mt-4 space-y-3">
@@ -92,14 +97,15 @@ export default function ProjectManagementPanel({
               return (
                 <article
                   key={project.id}
-                  className="rounded-[12px] border border-[#e5e7eb] bg-white px-5 py-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)]"
+                  className="rounded-[12px] border border-[#e5e7eb] bg-white px-5 py-5"
+                  style={{ boxShadow: "var(--shadow-card)" }}
                 >
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div className="min-w-0">
                       <div className="flex items-center gap-3">
                         <span
-                          className="h-2 w-2 rounded-full"
-                          style={{ backgroundColor: project.color ?? "#22c55e" }}
+                          className="h-2.5 w-2.5 rounded-full"
+                          style={{ backgroundColor: project.color ?? "#1db954" }}
                         />
                         <span className="rounded-full bg-[#f3f4f6] px-2 py-1 text-[0.7rem] text-text-secondary">
                           {project.completedTasks > 0 ? "In Review" : "Q4 Target"}
@@ -153,7 +159,7 @@ export default function ProjectManagementPanel({
                         className="h-full rounded-full transition-[width] duration-300"
                         style={{
                           width: `${completionRate}%`,
-                          backgroundColor: project.color ?? "#22c55e",
+                          backgroundColor: project.color ?? "#1db954",
                         }}
                       />
                     </div>

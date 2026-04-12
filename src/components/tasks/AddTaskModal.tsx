@@ -55,14 +55,15 @@ export default function AddTaskModal({
   return (
     <div
       data-testid="add-task-modal"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-background/72 px-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center px-4"
+      style={{ background: "rgba(0,0,0,0.28)", backdropFilter: "blur(8px)" }}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
         }
       }}
     >
-      <div className="w-full max-w-2xl rounded-card border border-border bg-surface shadow-[0_32px_80px_rgba(0,0,0,0.42)]">
+      <div className="w-full max-w-2xl rounded-card border border-border bg-surface" style={{ boxShadow: "var(--shadow-modal)" }}>
         <div className="flex items-start justify-between gap-4 border-b border-border px-6 py-5">
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.24em] text-text-muted">

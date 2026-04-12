@@ -46,7 +46,9 @@ export default function WeekUnscheduledPanel({
         }
       }}
       className={`rounded-[12px] border px-5 py-5 shadow-none transition-colors ${
-        isOver ? "border-[#22c55e]/45 bg-[#22c55e]/10" : "border-[#d1d5db] bg-[#f0f0f0]"
+        isOver
+          ? "border-[rgba(29,185,84,0.4)] bg-[rgba(29,185,84,0.07)]"
+          : "border-[rgba(0,0,0,0.08)] bg-[#efefef]"
       }`}
     >
       <div className="sticky top-0 z-10 -mx-5 -mt-5 border-b border-[#d1d5db] bg-[#f0f0f0]/95 px-5 py-4 backdrop-blur-sm">

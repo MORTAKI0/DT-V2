@@ -16,7 +16,7 @@ export default function TaskSurfaceState({
   variant,
 }: TaskSurfaceStateProps) {
   return (
-    <section className="rounded-card border border-border bg-surface px-6 py-6 shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
+    <section className="rounded-card border border-border bg-surface px-6 py-6" style={{ boxShadow: "var(--shadow-elevated)" }}>
       <p className="text-sm font-mono uppercase tracking-[0.24em] text-text-muted">
         {eyebrow}
       </p>

@@ -6,7 +6,7 @@ export type ProjectColorOption = {
 };
 
 export const PROJECT_COLOR_OPTIONS: ProjectColorOption[] = [
-  { value: "#22c55e", label: "Signal" },
+  { value: "#1db954", label: "Signal" },
   { value: "#14b8a6", label: "Tide" },
   { value: "#0ea5e9", label: "Current" },
   { value: "#6366f1", label: "Indigo" },
@@ -16,7 +16,7 @@ export const PROJECT_COLOR_OPTIONS: ProjectColorOption[] = [
   { value: "#ef4444", label: "Alert" },
 ];
 
-export const DEFAULT_PROJECT_COLOR = PROJECT_COLOR_OPTIONS[0]?.value ?? "#22c55e";
+export const DEFAULT_PROJECT_COLOR = PROJECT_COLOR_OPTIONS[0]?.value ?? "#1db954";
 
 export type ProjectListItem = Pick<
   Tables<"projects">,

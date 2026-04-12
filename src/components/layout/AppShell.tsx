@@ -25,7 +25,7 @@ export default function AppShell({
 
         <div className="flex h-screen min-w-0 flex-col lg:pl-80">
           <TopBar user={user} activeTimer={activeTimer} />
-          <main className="min-h-0 flex-1 pt-20">
+          <main className="min-h-0 flex-1 pt-[60px]">
             <div className="h-full overflow-y-auto">
               <div className="mx-auto min-h-full w-full max-w-[84rem] px-4 py-8 sm:px-6 lg:px-10">
                 {children}

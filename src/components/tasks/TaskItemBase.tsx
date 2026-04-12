@@ -98,7 +98,7 @@ function ManageTaskDetails({
 }>) {
   return (
     <details className="group rounded-card border border-border bg-background/50">
-      <summary className="cursor-pointer list-none px-4 py-3 text-sm font-medium text-text-secondary transition-colors group-open:text-text-primary">
+      <summary className="cursor-pointer list-none px-4 py-3 text-[13px] font-medium text-[#6e6e73] transition-colors group-open:text-[#1d1d1f]">
         Manage task
       </summary>
 
@@ -455,21 +455,22 @@ export default function TaskItemBase({
   ].filter(Boolean);
 
   const comfortableStatusClassName = isInProgress
-    ? "border-[#22c55e] text-[#16a34a]"
+    ? "border-[#1db954]/30 bg-[rgba(29,185,84,0.08)] text-[#169c45]"
     : isDone
-      ? "border-[#d1d5db] bg-[#f3f4f6] text-[#6b7280]"
-      : "border-[#d1d5db] text-[#6b7280]";
+      ? "border-black/[0.06] bg-black/[0.03] text-[#86868b]"
+      : "border-black/[0.06] text-[#6e6e73]";
 
   const renderInlineActions = !isCompact;
 
   return (
     <article
+      style={!isCompact ? { boxShadow: "var(--shadow-card)" } : undefined}
       className={
         `${isCompact
           ? "rounded-[8px] border border-[#e5e7eb] bg-white px-4 py-3 shadow-[0_1px_4px_rgba(0,0,0,0.06)]"
-          : `rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-4 shadow-[0_1px_4px_rgba(0,0,0,0.04)] ${
+          : `rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-4 ${
               isInProgress
-                ? "border-l-[3px] border-l-[#22c55e] bg-[rgba(34,197,94,0.04)] pl-[13px]"
+                ? "border-l-[3px] border-l-[#1db954] bg-[rgba(29,185,84,0.04)] pl-[13px]"
                 : overdueLabel
                   ? "border-l-[3px] border-l-[#d97706] bg-[rgba(217,119,6,0.03)] pl-[13px]"
                   : ""
@@ -493,7 +494,10 @@ export default function TaskItemBase({
 
             <div className="flex flex-wrap items-center justify-end gap-2">
               {overdueLabel ? (
-                <span className="shrink-0 rounded-full border border-[#d97706] bg-[#fffbeb] px-2.5 py-1 text-[0.65rem] font-medium uppercase tracking-[0.08em] text-[#d97706]">
+                <span
+                  className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#b45309]"
+                  style={{ background: "#fff8ed", border: "1px solid rgba(180,83,9,0.2)" }}
+                >
                   Overdue
                 </span>
               ) : null}
@@ -516,7 +520,7 @@ export default function TaskItemBase({
                     isDone ? "text-text-muted line-through" : "text-text-primary"
                   }`
                 : `mt-3 text-[0.9375rem] font-medium leading-6 break-words ${
-                    isDone ? "text-text-muted line-through" : "text-[#111111]"
+                    isDone ? "text-text-muted line-through" : "text-[#1d1d1f]"
                   }`
             }
           >

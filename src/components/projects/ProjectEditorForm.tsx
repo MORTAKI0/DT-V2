@@ -126,7 +126,7 @@ export default function ProjectEditorForm({
                 />
                 <span className="flex flex-col items-center gap-2">
                   <span
-                    className="h-10 w-10 rounded-full border border-white/70 transition-transform duration-150 peer-checked:scale-[1.04] peer-checked:ring-2 peer-checked:ring-[#22c55e] group-hover:scale-[1.02]"
+                    className="h-10 w-10 rounded-full border border-white/70 transition-transform duration-150 peer-checked:scale-[1.04] peer-checked:ring-2 peer-checked:ring-[#1db954] group-hover:scale-[1.02]"
                     style={{ backgroundColor: option.value }}
                   />
                   <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-text-muted peer-checked:text-text-primary">
