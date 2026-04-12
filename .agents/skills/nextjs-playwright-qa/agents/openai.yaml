@@ -1,0 +1,4 @@
+interface:
+  display_name: "Next.js Playwright QA"
+  short_description: "Generate and maintain Playwright E2E tests for Next.js App Router"
+  default_prompt: "Use $nextjs-playwright-qa to plan, write, run, and debug Playwright end-to-end tests for this Next.js app."
